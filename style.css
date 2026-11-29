@@ -1,0 +1,955 @@
+/* ==========================================================
+   PORTFOLIO FOUNDATION (v2)
+   Layout: a vertical scroller (Home, Featured) + hidden project pages.
+   script.js switches pages by adding/removing the class "is-open".
+   ========================================================== */
+
+/* ---------- 1. VARIABLES: change look and feel here ---------- */
+:root {
+  --cream: #fcffef;
+  --blue: #368ed8;
+  --mint: #9debd6;
+  --green: #8fdd9d;
+  --ink: #272727;
+  --grey: #888888;
+
+  --batch22green: #769D66;
+  --batch22red: #A61D24;
+
+  --gotiblue: #0e90bb;
+  --gotigold: #ffdd45;
+  --gotigold-metallic: linear-gradient(
+    135deg,
+    #b38700 0%,
+    #ffd000 30%,
+    #fff3b0 50%,
+    #ffd000 70%,
+    #996e00 100%
+  );
+  
+  --teknobg-gradient: linear-gradient(  
+    135deg,
+    #181A18 60%,
+    #611531 100%
+  );
+  --teknoyellow: #FDDE04;
+  --tekno-gradient: linear-gradient(
+    135deg,
+    #00B2BF 0%,
+    #FDDE04 50%,
+    #FF005C 100%
+  );
+
+  --girlbrown : #ffed78;
+  --girlblack : #523123;
+
+  --font-display: "Boldway Edge", "Arial Narrow", sans-serif;
+  --font-body: "Archivo", Arial, sans-serif;
+
+  --bgblue : #2b3d52;
+  --bgwhite : #ffec99;
+
+
+  --sq: min(75vh, 50vw);                         /* size of the big square / photo */
+  --sq-h: calc(var(--sq) * 0.8);                /* square HEIGHT as a fraction of the width. This is the number to change */
+  --gap: 2vh;
+  --shadow: 5px 7px 12px rgba(0, 0, 0, 0.22);
+
+  /* animation speeds. KEEP IN SYNC with FADE_MS and MORPH_MS in script.js */
+  --fade: 400ms;                                 /* page fade in/out */
+  --morph: 700ms;                                /* square growing into the background */
+  --ease: cubic-bezier(0.65, 0, 0.25, 1);        /* starts slow, speeds up, ends slow: feels "smooth" */
+
+  --rail-w: min(80vw, 64vh);                     /* photo WIDTH on project pages */
+  --rail-h: min(100vw, 80vh);                     /* photo HEIGHT on project pages */                   /* size of the photos in project pages. Smaller = more neighbours visible */
+}
+@font-face {
+  font-family: 'Boldway Edge';
+  src: url('/assets/BoldwayEdge.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;           /* the page never scrolls. The .scroller below does */
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-body);
+}
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- 2. THE VERTICAL SCROLLER (Home + Featured) ---------- */
+.scroller {
+  position: fixed;
+  inset: 0;                                /* fill the whole window */
+  overflow-y: auto;                        /* this box scrolls up and down */
+  scroll-snap-type: y mandatory;           /* always settle exactly on a panel, never half way */
+  scroll-behavior: smooth;                 /* jumps to #featured / #home glide instead of snapping */
+  scrollbar-width: none;
+}
+.scroller::-webkit-scrollbar { display: none; }   /* hide the scrollbar (Chrome, Safari) */
+
+.panel {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;                          /* dvh = "dynamic" height, correct on phones with moving address bars */
+  scroll-snap-align: start;                /* the snap point is the top of each panel */
+  overflow: hidden;
+}
+
+/* ---------- 3. COLOURS ---------- */
+.theme-blue {
+  --page-bg: var(--blue);
+  --page-ink: var(--cream);
+  --page-ink-2: var(--cream);
+}
+
+.theme-mint {
+  --page-bg: var(--mint);
+  --page-ink: var(--ink);
+  --page-ink-2: var(--ink);
+}
+
+.theme-green {
+  --page-bg: var(--green);
+  --page-ink: var(--ink);
+  --page-ink-2: var(--ink);
+}
+
+.theme-goti {
+  --page-bg: var(--gotiblue);
+  --page-ink: var(--gotigold);
+  --page-ink-gradient: var(--gotigold-metallic);
+  --page-ink-2: var(--cream);
+}
+
+.theme-batch22 {
+  --page-bg: var(--batch22red);
+  --page-ink: var(--cream);
+  --page-ink-2: var(--cream);
+}
+
+.theme-tekno {
+  --page-bg: var(--teknobg-gradient);
+  --page-bg-solid: #181A18;          /* ← ADD: a plain colour for the growing square. Use the gradient's first colour */
+  --page-ink: var(--teknoyellow);
+  --page-ink-gradient: var(--tekno-gradient);
+  --page-ink-2: var(--cream);
+}
+
+.theme-goti .gold-text,
+.theme-tekno .gradient-text {
+  color: var(--page-ink);
+}
+
+.theme-st {
+  --page-bg: var(--bgblue);
+  --page-ink: var(--bgwhite);
+  --page-ink-2: var(--cream);
+}
+
+.theme-girl {
+  --page-bg: var(--girlblack);
+  --page-ink: var(--girlbrown);
+  --page-ink-2: var(--cream);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .theme-goti .gold-text,
+  .theme-tekno .gradient-text {
+    background: var(--page-ink-gradient, var(--page-ink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ---------- 4. ABOUT BUTTON ---------- */
+.about-btn {
+  position: fixed;
+  top: 4vh;
+  right: 2vw;
+  z-index: 30;                             /* above pages (10) and the morphing square (20) */
+  width: clamp(38px, 4.6vw, 56px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  background: transparent;
+}
+.about-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.about-icon {
+  display: block;
+  width: 90%;
+  height: 100%;
+  background-color: currentColor;                              /* the colour: follows the text colour */
+  -webkit-mask: url("assets/about-icon.svg") center / contain no-repeat;   /* Safari */
+  mask: url("assets/about-icon.svg") center / contain no-repeat;           /* the icon's shape cuts the colour */
+}
+
+/* About button: grows when hovered or focused, shrinks slightly when pressed */
+.about-btn {
+  transition: scale 0.3s var(--ease);
+}
+.about-btn:hover,
+.about-btn:focus-visible {
+  scale: 1.15;                 /* 1.15 = 15% bigger. Use 1.3 for a stronger effect */
+}
+.about-btn:active {
+  scale: 0.95;                 /* a small "press" effect while the mouse is down */
+}
+
+.home .about-btn {
+  transition: scale 0.3s var(--ease), color 0.6s ease;
+}
+body[data-panel="featured"] .home .about-btn {
+  color: var(--featured-ink, var(--cream));
+}
+
+/* ---------- 5. BACK LINK ---------- */
+.back {
+  position: absolute;
+  top: 5vh;
+  left: 4vw;
+  z-index: 5;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.8vw, 1.5rem);
+  text-decoration: none;
+}
+.back--global {
+  position: fixed;
+  z-index: 12;                             /* above the pages (10) */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade) ease, visibility 0s linear var(--fade);
+}
+.back--global.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade) ease;
+}
+
+.readmore,
+.readless,
+
+.about__hint {
+  all: unset;                              /* wipes the browser's default button box, border and background */
+  box-sizing: border-box;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.8vw, 1.5rem);
+  text-decoration: none;
+  color: inherit;
+}
+
+.about__hint.about__down {
+  position: static;
+  top: auto;
+  right: auto;
+  display: block;
+}
+.about__down svg {
+  display: block;
+  width: 20%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.3s var(--ease);
+}
+.about__down:hover svg { translate: 0 4px; }
+
+.readmore:focus-visible,
+.readless:focus-visible,
+.about__hint:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.readmore { display: inline-block; margin-top: 0.6rem; }
+.readless { position: absolute; top: 5vh; left: 4vw; z-index: 5; }
+
+/* ---------- 6. HOME PANEL ---------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.4rem;
+}
+.home__logo { display: block; width: min(62vw, 520px); }
+.home__logo img { width: 100%; height: auto; display: block; }
+.home__tagline {
+  margin: 0;
+  max-width: 15ch;
+  font-weight: 800;
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  line-height: 1.3;
+  color: var(--grey);
+}
+
+/* ---------- 7. FEATURED PANEL + SIDEWAYS CAROUSEL ---------- */
+.featured {
+  background-color: var(--featured-bg, var(--ink));   /* the colour set by script.js, dark by default */
+  color: var(--featured-ink, var(--cream));            /* the text colour: PROJECTS title and HOME link */
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+.projects__title {
+  position: absolute;
+  top: 5vh;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- MORE PANEL: a title with a row of works under it ---------- */
+.more {
+  background: var(--page-bg);
+  color: var(--page-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;             /* title at the top, the grid fills the rest */
+  gap: 4vh;
+  padding-top: 20vh;
+  text-align: center;
+}
+
+.more__title {
+  position: absolute;
+  top: 5vh;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: 0.01em;
+}
+.more__grid {
+  --more-sq: min(35vw, 50vh);              /* size of each work */
+  display: grid;
+  grid-template-columns: repeat(3, var(--more-sq));   /* 3 per row. Change the 3 for more or fewer */
+  justify-content: center;
+  align-content: start;
+  gap: 5vh 3vw;                            /* row gap, column gap */
+  width: 100%;
+  flex: 1;                                 /* take the space under the title... */
+  min-height: 0;                           /* ...and allow it to scroll inside it */
+  overflow-y: auto;
+  padding: 2vh 7vw 10vh;                   /* bottom space so the last row isn't cut off */
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.more__grid::-webkit-scrollbar { display: none; }
+
+.more__item {
+  flex: none;
+  display: block;
+  width: var(--more-sq);
+  text-decoration: none;
+}
+.more__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: scale 0.35s var(--ease);
+}
+.more__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.more__item:hover .more__thumb { scale: 1.04; }
+.more__item h3 {
+  margin: 1.6vh 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(0.9rem, 1.6vw, 1.4rem);
+}
+.more__item p {
+  margin: 0;
+  font-size: clamp(0.6rem, 0.85vw, 0.78rem);
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+/* The track is a row of slides that scrolls LEFT and RIGHT. */
+.track {
+  position: absolute;
+  inset: 0;
+  display: flex;                           /* slides sit side by side */
+  align-items: center;                     /* vertically centred */
+  gap: calc(var(--sq) * 0.1);            /* space between slides */
+  overflow-x: auto;                        /* scroll sideways */
+  scroll-snap-type: x mandatory;           /* each slide snaps to the middle */
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;          /* stops a sideways swipe from triggering the browser's "back" gesture */
+}
+.track::-webkit-scrollbar { display: none; }
+
+/* Margins at the two ends let the first and last slide reach the exact middle. */
+.slide:first-child { margin-left: calc(50vw - var(--sq) / 2); }
+.slide:last-child  { margin-right: calc(50vw - var(--sq) / 2); }
+
+.slide {
+  position: relative;
+  flex: none;
+  width: var(--sq);
+  height: var(--sq-h);                     /* was aspect-ratio: 1 */
+  scroll-snap-align: center;
+}
+
+.sq {
+  display: block;
+  width: 100%;
+  height: 100%;                            /* was 80%: the square now fills its slide exactly */
+  overflow: visible;
+  box-shadow: var(--shadow);
+  scale: 0.80;
+  transition: scale 0.35s var(--ease);
+}
+.sq img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* script.js adds the class "is-active" to the slide in the middle. */
+.slide.is-active .sq { scale: 1; }                 /* the middle square grows to full size */
+.slide.is-active .sq:hover { scale: 1.03; }
+
+.slide__blurb {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;                       /* centre horizontally (like translateX(-50%)) */
+  margin: 0;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.slide__blurb {
+  top: calc(100% + 4vh);
+  width: min(32ch, 80vw);
+  font-size: clamp(1rem, 1vw, 2rem);
+  line-height: 1.35;
+  color: var(--featured-ink, var(--grey));
+}
+.slide.is-active .slide__name,
+.slide.is-active .slide__blurb { opacity: 1; }
+
+/* ---------- 8. PROJECT PAGES (hidden until script.js adds "is-open") ---------- */
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background: var(--page-bg, var(--cream));
+  color: var(--page-ink, var(--ink));
+
+  /* Hidden = fully transparent AND not clickable. We fade instead of using display:none,
+     because display:none cannot be animated. */
+  opacity: 0;
+  visibility: hidden;
+  /* When hiding: fade out first, THEN switch visibility off (the 3rd value is a delay). */
+    transition: opacity var(--fade) ease, visibility 0s linear var(--fade),
+              background-color 0.7s ease, color 0.7s ease;
+}
+.page.is-open {
+  opacity: 1;
+  visibility: visible;
+    transition: opacity var(--fade) ease, background-color 0.7s ease, color 0.7s ease;
+}
+/* Used right after the morph: show the page instantly, since the growing square already filled the screen. */
+.page.is-instant { transition: none; }
+
+/* Page contents fade up AFTER the page itself appears. */
+.detail__text,
+.rail,
+.about__photo {
+  opacity: 0;
+  translate: 0 16px;                       /* pushed down a little, slides up into place */
+  transition: opacity 0.4s ease, translate 0.5s ease;
+}
+.page.is-open .detail__text,
+.page.is-open .rail,
+.page.is-open .about__photo {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.15s;
+}
+
+.detail__text {
+  position: absolute;
+  z-index: 2;
+  left: 8vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(45vw, 55ch);
+}
+.detail__text h2 {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(6rem, 8vw, 8rem);
+  line-height: 0.8;
+  width: min(45vw, 55ch);
+}
+.detail__text p {
+  font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--page-ink-2);
+}
+
+.photo {
+  position: relative;
+  flex: none;
+  width: calc(var(--sq) * 0.9);
+  aspect-ratio: 1;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo--main { width: var(--sq); }
+
+/* ----- Project photo column: works like the Featured carousel, turned vertical ----- */
+/* ----- Project photo column: every photo has its own shape ----- */
+.rail {
+  position: absolute;
+  top: 0;
+  right: 4vw;
+  width: calc(var(--rail-w) + 20vw);        /* a little extra room so shadows aren't clipped */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.rail::-webkit-scrollbar { display: none; }
+
+/* Empty spacers at both ends let the first and last photo reach the middle, whatever their height */
+.rail::before,
+.rail::after { content: ""; flex: none; width: 1px; height: 50vh; }
+
+.rail .photo {
+  --r: 1;                                  /* default shape = square. Each photo overrides this in the HTML */
+  flex: none;
+  width: min(var(--rail-w), calc(var(--rail-h) * var(--r)));   /* the biggest width that fits BOTH limits */
+  height: auto;
+  aspect-ratio: var(--r);                  /*   the height follows from the width and the ratio */
+  scroll-snap-align: center;
+  scale: 0.73;
+  transition: scale 0.35s var(--ease);
+}
+.rail .photo.is-active { scale: 1; }
+.page__hero,
+.page__more {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: transform var(--morph) var(--ease);
+}
+
+/* ----- Custom scrollbar for the photo column ----- */
+/* It sits inside .detail__text, so it spans exactly from the top of the title to the bottom of READ MORE. */
+.rail-bar {
+  --bar-w: 6px;                            /* thickness */
+  --bar-right: 8vw;                        /* distance from the right edge of the screen. Raise it to move the bar further LEFT */
+  --bar-trim-top: 0px;                     /* positive = the top of the bar moves down */
+  --bar-trim-bottom: 0px;                  /* positive = the bottom of the bar moves up */
+  position: absolute;
+  top: var(--bar-trim-top);
+  bottom: var(--bar-trim-bottom);
+  left: calc(96vw - var(--bar-right) - var(--bar-w));   /* measured from the text block's own left edge (8vw) */
+  width: var(--bar-w);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 20%, transparent);   /* faint track in the page's text colour */
+  pointer-events: auto;                    /* the bar can now be pressed */
+  cursor: pointer;
+  touch-action: none;                      /* stops the page from scrolling while you drag */
+  user-select: none;
+}
+.rail-bar__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;                             /* script.js sets the real height */
+  border-radius: 999px;
+  background: currentColor;                /* the moving part, in the page's text colour */
+}
+/* A wider invisible area around the thin bar, so it is easy to grab */
+.rail-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12px;
+}
+.rail-bar__thumb {
+  cursor: grab;
+  touch-action: none;
+  transition: scale 0.2s var(--ease);
+}
+.rail-bar:hover .rail-bar__thumb,
+.rail-bar.is-dragging .rail-bar__thumb { scale: 1.8 1; }   /* the thumb gets a little thicker when you hover or drag */
+.rail-bar.is-dragging .rail-bar__thumb { cursor: grabbing; }
+
+.page__more {
+  transform: translateY(100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2vh;
+  padding: 0 8vw;
+}
+.page.is-reading .page__hero { transform: translateY(-100%); }
+.page.is-reading .page__more { transform: translateY(0); }
+
+.info__title {
+  align-self: flex-start;
+  padding-top: 10vh;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.9;
+}
+.info__grid {
+  display: grid;
+
+  max-width: 1200px;
+}
+.info { border-top: 2px solid currentColor; padding-top: 1.4vh; }
+.info h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+}
+.info p,
+.tags {
+  margin: 0;
+  font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--page-ink-2);
+}
+.tags { padding: 0; list-style: none; line-height: 1.9; }
+/* ---------- 9. THE MORPHING SQUARE (created by script.js) ---------- */
+/* A copy of the pressed square is placed exactly on top of it, then grows to fill the
+   screen while its colour changes into the page colour. The positions are set by JavaScript. */
+.ghost {
+  position: fixed;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+  transition:
+    top var(--morph) var(--ease),
+    left var(--morph) var(--ease),
+    width var(--morph) var(--ease),
+    height var(--morph) var(--ease),
+    background-color var(--morph) var(--ease),
+    box-shadow var(--morph) var(--ease);
+}
+.ghost img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity calc(var(--morph) * 0.6) ease; }
+
+/* ---------- 10. ABOUT PAGE ---------- */
+.about { --page-bg: var(--cream); --page-ink: var(--blue); }
+/* Peeking at the real photo: the whole About page goes dark */
+.page.about:has(.about__photo:hover),
+.page.about:has(.about__photo:focus-visible),
+.page.about:has(.about__photo.is-revealed) {
+  --page-bg: var(--ink);
+  --page-ink: var(--cream);
+}
+
+/* The About page slides in from the right and PUSHES the current page out to the left. */
+.page.about {
+  opacity: 1;                              /* slide instead of fade */
+  transform: translateX(100%);             /* parked off-screen to the right */
+  transition: transform var(--morph) var(--ease), visibility 0s linear var(--morph),
+            background-color 0.7s var(--ease), color 0.7s var(--ease);
+}
+.page.about.is-open {
+  transform: translateX(0);
+    transition: transform var(--morph) var(--ease),
+              background-color 0.7s var(--ease), color 0.7s var(--ease);
+}
+.scroller { transition: transform var(--morph) var(--ease); }
+body:has(.about.is-open) .scroller { transform: translateX(-100%); }
+.about__photo {
+  position: absolute;
+  right: 7vw;
+  top: 50%;
+  margin-top: calc(var(--sq) / -2);        /* centre vertically (translate is already used for the fade) */
+}
+.about__scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.about__scroll::-webkit-scrollbar { display: none; }
+.about__screen {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  scroll-snap-align: start;
+}
+.about__hint { position: absolute; margin-top: 20vh; right: 4vw; z-index: 5; }
+
+.about__mv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8vw;
+  padding: 0 8vw;
+}
+.about__block { flex: 1; max-width: 34rem; }
+.about__block h2 {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.9;
+}
+.about__block p {
+  margin: 0;
+  font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+}
+/* ----- About photo: the drawing is a cover that lifts to reveal the real photo ----- */
+.about__photo { cursor: pointer; }
+.about__photo img { position: absolute; inset: 0; }          /* stack both images in the same spot */
+.about__cover {
+  z-index: 1;                                                /* the drawing sits on top */
+  transition: translate 0.7s var(--ease);
+}
+.about__photo:hover .about__cover,
+.about__photo:focus-visible .about__cover,
+.about__photo.is-revealed .about__cover {
+  translate: 0 -101%;                                        /* slides up and out of the frame */
+}
+
+/* ----- CONTACT: call icon (top right) + side panel that pushes the page to the left ----- */
+.page.about {
+  --icon: clamp(40px, 5vw, 10px);            /* same size as the About button */
+  --btn-right: 2vw;                            /* distance of the icon from the right edge */
+  --side-w: calc(var(--icon) + var(--btn-right) * 2);   /* width of the panel */
+}
+
+.contact {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;                        /* the empty area never blocks clicks */
+}
+
+.contact__bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--side-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.4rem, 4vh, 2.6rem);
+  padding-top: calc(4vh + var(--icon));        /* leaves room for the call icon at the top */
+  background: var(--blue);                     /* panel colour */
+  color: var(--cream);                         /* icon colour */
+  transform: translateX(100%);                 /* parked off-screen to the right */
+  transition: transform 0.5s var(--ease);
+  pointer-events: auto;
+}
+
+.contact__btn {
+  all: unset;
+  position: absolute;
+  top: 4vh;
+  right: var(--btn-right);
+  z-index: 1;
+  width: var(--icon);
+  height: var(--icon);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.5s var(--ease), scale 0.3s var(--ease);
+
+  box-sizing: border-box;
+  border: 3.5px solid currentColor;          /* follows the icon colour: blue normally, cream when the panel opens */
+  border-radius: 5px;                     /* slightly rounded corners: raise for rounder */
+  padding: 0.1rem;                        /* space between the border and the phone */
+}
+.contact__btn:hover { scale: 1.1; }
+.contact__btn:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* Hover, keyboard focus, or a tap on phones: the panel slides in and the icon turns cream */
+.contact.is-open .contact__bar { transform: translateX(0); }
+.contact.is-open .contact__btn { color: var(--cream); }
+
+@media (hover: hover) {
+  .contact:hover .contact__bar,
+  .contact:has(:focus-visible) .contact__bar { transform: translateX(0); }
+  .contact:hover .contact__btn,
+  .contact:has(:focus-visible) .contact__btn { color: var(--cream); }
+}
+
+/* The page content is pushed to the left by the width of the panel */
+.about__scroll { transition: translate 0.5s var(--ease); }
+.page.about:has(.contact:hover) .about__scroll,
+.page.about:has(.contact :focus-visible) .about__scroll,
+.page.about:has(.contact.is-open) .about__scroll { translate: calc(var(--side-w) * -1) 0; }
+
+.contact__link {
+  width: clamp(26px, 2.2vw, 34px);
+  height: clamp(26px, 2.2vw, 34px);
+  color: inherit;
+  transition: scale 0.3s var(--ease);
+}
+.contact__link:hover { scale: 1.2; }
+.contact__link:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+
+.contact svg { display: block; width: 100%; height: 100%; }
+.ico-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ico-fill   { fill: currentColor; }
+
+/* ---------- 11. PHONES / PORTRAIT ---------- */
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+    :root { --sq: min(62vw, 42vh); --rail-w: min(56vw, 36vh); --rail-h: min(56vw, 36vh); }
+
+  .detail__text {
+    left: 7vw;
+    right: 7vw;
+    top: 14vh;
+    width: auto;
+    transform: none;
+  }
+  .detail__text h2 {   font-size: clamp(2rem, 11vw, 4.5rem); width: min(80vw, 50ch);;}
+  .detail__text p { font-size: 0.8rem; }
+
+      :root { --sq: min(62vw, 42vh); --rail-w: min(64vw, 40vh); --rail-h: min(56vw, 40vh); }
+  .track {
+    position: absolute;
+    inset: 0;
+    display: flex;                           /* slides sit side by side */
+    align-items: center;                     /* vertically centred */
+    gap: calc(var(--sq) * 0.1);            /* space between slides */
+    overflow-x: auto;                        /* scroll sideways */
+    scroll-snap-type: x mandatory;           /* each slide snaps to the middle */
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;          /* stops a sideways swipe from triggering the browser's "back" gesture */
+  }
+  .track::-webkit-scrollbar { display: none; }
+/* Margins at the two ends let the first and last slide reach the exact middle. */
+    .slide:first-child { margin-left: calc(50vw - var(--sq) / 2); }
+    .slide:last-child  { margin-right: calc(50vw - var(--sq) / 2); }
+
+    .slide {
+      position: relative;
+      flex: none;
+      width: 60vw;
+      height: 50vw;                     /* was aspect-ratio: 1 */
+      scroll-snap-align: center;
+    }
+  .rail {
+    margin-top: 60vh;
+    bottom: 4vh;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 5vw;
+    padding: 2vh 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+  }
+  .rail-bar { display: none; }             /* on phones the photos scroll sideways, so no side bar */
+  .rail::before,
+  .rail::after { width: 50vw; height: 1px; }
+
+  /* More Work: the row of works scrolls sideways on phones */
+    .more__grid {
+    --more-sq: 38vw;
+    grid-template-columns: repeat(2, var(--more-sq));   /* 2 per row on phones */
+    gap: 3vh 6vw;
+  }
+
+  .more__grid::-webkit-scrollbar { display: none; }
+  .page__more {
+    justify-content: flex-start;
+    padding: 14vh 7vw 6vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .page__more::-webkit-scrollbar { display: none; }
+  .info__grid { grid-template-columns: 1fr; gap: 3vh; }
+  .info__title { font-size: clamp(2.4rem, 12vw, 4rem); }
+
+  .about__mv {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 5vh;
+    height: auto;
+    min-height: 100dvh;
+    padding: 14vh 7vw 6vh;
+  }
+  .about__block h2 { font-size: clamp(2.4rem, 14vw, 4rem); }
+
+  .page.about { --sq: min(56vw, 36vh); }
+
+  .about .detail__text { bottom: 0; }      /* the text block now reaches the bottom, so the arrow can sit there */
+  .about__hint.about__down {
+    position: absolute;
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 3vh;
+    margin-top: 0;
+    width: 14vw;
+    max-width: 64px;
+    translate: -50% 0;
+  }
+  .about__down svg { width: 100%; }
+
+  .about__photo {
+    top: auto;
+    bottom: 15vh;
+    right: auto;
+    left: 50%;
+    margin: 0 0 0 calc(var(--sq) / -2);
+  }
+
+    /* Contact: the panel covers the page instead of pushing it, and the icons are easier to tap */
+  .page.about { --btn-right: 4vw; }        /* lines the icon up with BACK's left margin */
+  .page.about:has(.contact:hover) .about__scroll,
+  .page.about:has(.contact :focus-visible) .about__scroll,
+  .page.about:has(.contact.is-open) .about__scroll { translate: none; }
+  .contact__link { width: 30px; height: 30px; }
+}

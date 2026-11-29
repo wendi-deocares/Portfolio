@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wendi Deocares | Graphic Designer &amp; Illustrator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <main class="scroller" id="scroller">
+    
+    <!-- PANEL 1: HOME -->
+    <section class="panel home" id="home">
+      <!-- Pressing the logo scrolls down to the featured work (href="#featured") -->
+      <a class="home__logo" href="#featured" aria-label="Your Name: view featured work">
+        <!-- Replace assets/logo.svg with your logo file -->
+        <img src="assets/WDLOGO.png" alt="Your Name logo"></a>
+      <a class="about-btn" href="#about" aria-label="About me">
+      <span class="about-icon"></span></a>
+      <p class="home__tagline">Graphic Designer &amp; Illustrator</p>
+    </section>
+
+    <!-- PANEL 2: FEATURED WORK -->
+    <section class="panel featured" id="featured">
+      <a class="back" href="#home">HOME</a>
+      <h2 class="projects__title">PROJECTS</h2>
+      <!--
+        THE TRACK scrolls sideways (swipe, trackpad, mouse wheel, or arrow keys).
+        Each .slide holds a project name, the square, and a caption.
+        TO ADD A PROJECT: copy one .slide, change the text, the href and the colour class,
+        then copy one project page below and give it the same id as the href.
+      -->
+      <div class="track" id="track">
+        
+        <div class="slide">
+          <a class="sq ph-mint" href="#bgStudies" aria-label="Open project: BG Studies">
+            <img src="assets/Background Studies/Project (20261126104815) 2.png" alt="Batch 22">
+          </a>
+          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </div>
+
+        <div class="slide">
+          <a class="sq ph-blue" href="#monsterGirl" aria-label="Open project: Monster Girl">
+            <img src="assets/Monster Girl/thumbnail.png" alt="Batch 22">
+          </a>
+          </a>
+          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </div>
+
+        <div class="slide">
+          <a class="sq ph-blue" href="#batch22" aria-label="Open project: Batch 22 Vanguard">
+            <img src="assets/Batch 22_Vanguard/Batch 22_Avant_Garde.png" alt="Batch 22">
+          </a>
+          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+          </div>
+
+        <div class="slide">
+          <a class="sq ph-green" href="#goti" aria-label="Open project: GOTI">
+            <img src="assets/Game of the Immortals/Not Poster size/MORE ITEMS.png" alt="Batch 22">
+          </a>
+          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </div>
+
+        <div class="slide">
+          <a class="sq ph-mint" href="#tekno" aria-label="Open project: Project TEKNO">
+            <img src="assets/Tekno/6.png" alt="tekno">
+          </a>
+          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </div>
+      </div>
+    </section>
+    
+        <!-- PANEL 3: MORE WORK -->
+    <!-- TO ADD A WORK: copy one .more__item. Change the href to a project page id, the colour class
+         (or put an <img src="..." alt="..."> inside .more__thumb), the name and the blurb. -->
+    <section class="panel more theme-blue" id="more">
+      <a class="back" href="#featured">FEATURED</a>
+      <h2 class="more__title">OTHER WORKS</h2>
+      <div class="more__grid" id="grid">
+
+        <a class="more__item" href="#one">
+          <span class="more__thumb ph-mint"></span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#two">
+          <span class="more__thumb ph-green"></span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#three">
+          <span class="more__thumb ph-mint"></span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#three">
+          <span class="more__thumb ph-mint"></span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#three">
+          <span class="more__thumb ph-mint"></span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#three">
+          <span class="more__thumb ph-mint"></span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#three">
+          <span class="more__thumb ph-mint"></span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#three">
+          <span class="more__thumb ph-mint"></span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+      </div>
+    </section>
+  </main>
+  
+  <!-- ============ PROJECT PAGES ============ -->
+  <!-- Hidden until opened. The theme class sets the page colour, and it should match the square's colour so the morph looks seamless. -->
+
+  <section class="page detail theme-goti" id="goti">
+    <a class="about-btn" href="#about" aria-label="About me">
+      <span class="about-icon"></span>
+      </a>
+    <div class="page__hero">
+    <div class="detail__text">
+      <h2 class="gold-text">GAME OF THE IMMORTALS</h2>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+      <button type="button" class="readmore">READ MORE </button>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Project photos">
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/Artboard 1 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/HEROES 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/olfu vs neu seniors 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/scc vs neu juniors 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/enderun vs pcu 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/enderun vs scc 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(2460 / 1080); --rail-w: 48vw; --rail-h: 60vh"><img src="assets/Game of the Immortals/Not Poster size/Cover Poster.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1080)"><img src="assets/Game of the Immortals/Not Poster size/CAT DAY 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(2460 / 1080); --rail-w: 48vw; --rail-h: 60vh"><img src="assets/Game of the Immortals/Not Poster size/FB COVER 1.png" alt="goti1"></div>
+      <div class="photo photo--main" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/CONTINUE PLAYING.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1067 / 859); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Game of the Immortals/Not Poster size/MORE ITEMS.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/NOSTALGIC POSTER 2.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/free to play.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(2400 / 1800); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Game of the Immortals/Not Poster size/backdrop goti x naascu 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/GOTI IS BACK 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/UPDATE.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/POTION ACTIVATION.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/SPECIAL POTION.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/GAMEDAY PGI 1.png" alt="goti1"></div>
+    </div>
+    </div>
+
+    <div class="page__more" inert>
+      <h2 class="info__title gold-text">GAME OF THE IMMORTALS</h2>
+      <div class="info__grid">
+        <article class="info">
+        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+        
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page detail theme-girl" id="monsterGirl">
+    <a class="about-btn" href="#about" aria-label="About me">
+      <span class="about-icon"></span>
+      </a>
+    <div class="page__hero">
+    <div class="detail__text">
+      <h2>Monster Girl</h2>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+      <button type="button" class="readmore">READ MORE </button>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Project photos">
+      <div class="photo" style="--r: calc(800 / 800); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/1.png" alt="monster"></div>
+      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/2.png" alt="monster"></div>
+      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/3.png" alt="monster"></div>
+      <div class="photo photo--main" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/4.png" alt="monster"></div>
+      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/5.png" alt="monster"></div>
+      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/6.png" alt="monster"></div>
+      <div class="photo" style="--r: calc(1150 / 924); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/background design 1.png" alt="monster"></div>
+    </div>
+    </div>
+    <div class="page__more" inert>
+      <h2 class="info__title gold-text">Monster Girl</h2>
+      <div class="info__grid">
+        <article class="info">
+        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+        
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page detail theme-batch22" id="batch22">
+   <a class="about-btn" href="#about" aria-label="About me">
+      <span class="about-icon"></span>
+      </a>
+    <div class="page__hero">
+        <div class="detail__text">
+          <h2>BATCH 22: VANGUARD</h2>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+          <button type="button" class="readmore">READ MORE </button>
+        </div>
+    <!-- Scrollable photo column. Add more <div class="photo"></div> as needed. -->
+          <div class="rail" tabindex="0" aria-label="Project photos">
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Angelika.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Ceejay.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Chiko.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Clarisse.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Clayton.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Coleen.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Diosylle.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Francis.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 841)"><img src="assets/Batch 22_Vanguard/Batch 22_Avant_Garde.png" alt="batch221"></div>
+            <div class="photo photo--main" style="--r: calc(2231 / 3522)"><img src="assets/Batch 22_Vanguard/Branding.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Extension.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Programs.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Gian.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Gracer.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Juliana.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Moses.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Nathe.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Ralyn.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Reyvin.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Sean.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Wendel.png" alt="batch221"></div>
+          </div>
+    </div>
+    
+    <div class="page__more" inert>
+      <h2 class="info__title">BATCH 22: VANGUARD</h2>
+      <div class="info__grid">
+        <article class="info">
+        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+        
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page detail theme-st" id="bgStudies">
+    <a class="about-btn" href="#about" aria-label="About me">
+      <span class="about-icon"></span>
+      </a>
+    <div class="page__hero">
+        <div class="detail__text">
+          <h2>Background Studies</h2>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+          <button type="button" class="readmore">READ MORE </button>
+        </div>
+        <div class="rail" tabindex="0" aria-label="Project photos">
+          <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Background Design Aerial (1) 2.png" alt="bgst"></div>
+          <div class="photo photo--main" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Project (20261126104815) 2.png" alt="bgst"></div>
+          <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Background Design Aerial (1) 2.png" alt="bgst"></div>
+        </div>
+    </div>
+    
+    <div class="page__more" inert>
+      <h2 class="info__title">Background Studies</h2>
+      <div class="info__grid">
+        <article class="info">
+        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+        
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page detail theme-tekno" id="tekno">
+    <a class="about-btn" href="#about" aria-label="About me">
+      <span class="about-icon"></span>
+      </a>
+    <div class="page__hero">
+      <div class="detail__text">
+        <h2 class="gradient-text">PROJECT TEKNO</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+        <button type="button" class="readmore">READ MORE </button>
+      </div>
+      <div class="rail" tabindex="0" aria-label="Project photos">
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/5.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/4.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/3.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/2.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/1.png" alt="tekno"></div>
+        <div class="photo photo--main" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/main.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/6.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/7.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/8.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/9.png" alt="tekno"></div>
+      </div>
+    </div>
+
+    <div class="page__more" inert>
+      <h2 class="info__title gradient-text">PROJECT TEKNO</h2>
+      <div class="info__grid">
+        <article class="info">
+        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+        
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        </p>
+
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PAGE (my own layout, no wireframe was provided) -->
+  <section class="page detail about" id="about" data-back="home">
+  <div class="about__scroll">
+
+    <div class="about__screen" id="aboutIntro">
+      <div class="detail__text">
+        <h2>About me</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor 
+          et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio 
+          est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+      
+        <button type="button" class="about__hint about__down" data-scroll="aboutMV" aria-label="Scroll down to Mission and Vision">
+          <svg viewBox="0 0 60 22" aria-hidden="true"><polyline points="3,3 30,19 57,3"/></svg>
+        </button>
+      </div>
+      <div class="photo photo--main about__photo" tabindex="0">
+        <img class="about__real" src="assets/WD.jpg" alt="Photo of Wendi Deocares">
+        <img class="about__cover" src="assets/WDbrandmark.png" alt="Illustrated portrait of Wendi Deocares">
+      </div>
+    </div>
+
+    <div class="about__screen about__mv" id="aboutMV">
+      <article class="about__block">
+        <h2>MISSION</h2>
+        <p>Write your mission here.</p>
+      </article>
+      <article class="about__block">
+        <h2>VISION</h2>
+        <p>Write your vision here.</p>
+      </article>
+    </div>
+
+  </div>
+
+  <div class="contact">
+  <button type="button" class="contact__btn" aria-label="Contact me" aria-expanded="false">
+    <svg viewBox="0 0 24 24" class="ico-fill" aria-hidden="true">
+      <g transform="translate(24, 0) scale(-1, 1)">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 
+        0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 
+        16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </g>
+    </svg>
+  </button>
+
+  <nav class="contact__bar" aria-label="Contact links">
+    <a class="contact__link" href="https://www.facebook.com/wldeocares/" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect class="ico-stroke" x="4" y="4" width="18" height="18" rx="5" />
+        <path class="ico-fill" d="M13.5 10.9V9.88c0-.48.15-.78 1.05-.78h1.13V7.36c-.23 0-.9-.12-1.65-.12-1.88 0-3 .84-3 2.34v1.32H9.38v1.8h1.87V18.38h2.25v-6h1.88l.37-1.8z" />
+      </svg>
+      </svg>
+    </a>
+    <a class="contact__link" href="https://www.instagram.com/heiwasen/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" class="ico-stroke" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4.2"/>
+        <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+    <a class="contact__link" href="mailto:wldeocares@gmail.com" aria-label="Gmail">
+      <svg viewBox="0 0 24 24" class="ico-stroke" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3.5 7l8.5 6.5L20.5 7"/>
+      </svg>
+    </a>
+    <a class="contact__link" href="https://www.linkedin.com/in/wendi-deocares-128b9628a/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" class="ico-fill" aria-hidden="true">
+        <rect x="3" y="9" width="3.6" height="12"/>
+        <circle cx="4.8" cy="4.8" r="2.1"/>
+        <path d="M10 9h3.4v1.7c.6-1.1 2-2 3.9-2 3.5 0 4.2 2.3 4.2 5.3V21h-3.6v-6c0-1.4-.1-3.1-1.9-3.1s-2.2 1.4-2.2 3V21H10z"/>
+      </svg>
+    </a>
+  </nav>
+</div>
+</section>
+
+   <!-- more works -->
+  <section class="page detail theme-mint" id="one">
+    <div class="detail__text">
+      <h2>Drawing</h2>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis 
+        cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui 
+        rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+    </div>
+    <div class="photo photo--main about__photo" tabindex="0">
+      <img class="about__real" src="assets/Background Studies/Project (20261126104815) 2.png" alt="other1">
+    </div>
+  </section>
+
+  <!-- The JavaScript file. It goes LAST so all the elements above already exist when it runs. -->
+   <a class="back back--global" id="globalBack" href="#featured">BACK</a>
+  <script src="script.js"></script>
+</body>
+</html>
