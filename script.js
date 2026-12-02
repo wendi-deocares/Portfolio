@@ -17,8 +17,18 @@ function activeIndex() {
 }
 
 function scrollToPanel(id) {
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  const el = document.getElementById(id);
+  animateScroll(scroller, el.offsetTop, 900);
 }
+
+function scrollAboutTo(id) {
+  if (animating) return;
+  const box = document.querySelector('.about__scroll');
+  const target = document.getElementById(id);
+  if (!box || !target) return;
+  animateScroll(box, target.offsetTop, 900);
+}
+
 const panels = [...document.querySelectorAll('.panel')];
 
 // panel rn
@@ -31,8 +41,42 @@ function onFeatured() {
 }
 
 function stepPanel(direction) {
+  if (animating) return;
   const next = panels[panelIndex() + direction];
   if (next) scrollToPanel(next.id);
+}
+
+let animating = false;
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function animateScroll(box, targetTop, duration = 900, done) {
+  if (reduceMotion) { box.scrollTop = targetTop; done && done(); return; }
+
+  const start = box.scrollTop;
+  const dist = targetTop - start;
+  if (Math.abs(dist) < 1) { done && done(); return; }
+
+  animating = true;
+  box.style.scrollSnapType = 'none';
+  box.style.scrollBehavior = 'auto';
+
+  const t0 = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - t0) / duration);
+    box.scrollTop = start + dist * easeInOutCubic(t);
+    if (t < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      box.style.scrollSnapType = '';
+      box.style.scrollBehavior = '';
+      animating = false;
+      done && done();
+    }
+  }
+  requestAnimationFrame(frame);
 }
 
 function scrollToCenter(box, item, behavior) {
@@ -283,16 +327,18 @@ document.addEventListener('click', (e) => {
     else goBack(open.dataset.back || 'projects');
     return;
   }
-    const readMore = e.target.closest('.readmore');
-  if (readMore) { setReading(readMore.closest('.page'), true); return; }
+  const readMore = e.target.closest('.readmore');
+    if (readMore) { setReading(readMore.closest('.page'), true); return; }
   const readLess = e.target.closest('.readless');
-  if (readLess) { setReading(readLess.closest('.page'), false); return; }
+    if (readLess) { setReading(readLess.closest('.page'), false); return; }
 
   const hint = e.target.closest('.about__hint');
-  if (hint) {
-    document.getElementById(hint.dataset.scroll).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (hint) {
+  const box = document.querySelector('.about__scroll');
+    animateScroll(box, document.getElementById(hint.dataset.scroll).offsetTop, 900);
     return;
   }
+
   const backLink = e.target.closest('.page .back');
   if (backLink) {
     e.preventDefault();
@@ -411,11 +457,11 @@ document.addEventListener('keydown', (e) => {
       if (reading) setReading(openPageEl, false);
       else goBack(openPageEl.dataset.back || 'projects');
     } else if (e.key === 'ArrowDown' && !e.target.closest('.rail')) {
-      if (aboutScroll) { e.preventDefault(); document.getElementById('aboutMV').scrollIntoView({ behavior: 'smooth' }); }
+      if (aboutScroll) { e.preventDefault(); animateScroll(aboutScroll, document.getElementById('aboutMV').offsetTop, 900); }
       else if (!reading && openPageEl.querySelector('.readmore')) { e.preventDefault(); setReading(openPageEl, true); }
       else if (reading) { e.preventDefault(); openPageEl.querySelector('.page__more').scrollBy({ top: 80, behavior: 'smooth' }); }
     } else if (e.key === 'ArrowUp' && !e.target.closest('.rail')) {
-      if (aboutScroll) { e.preventDefault(); document.getElementById('aboutIntro').scrollIntoView({ behavior: 'smooth' }); }
+      if (aboutScroll) { e.preventDefault(); animateScroll(aboutScroll, document.getElementById('aboutIntro').offsetTop, 900); }
       else if (reading) {
         e.preventDefault();
         const more = openPageEl.querySelector('.page__more');
@@ -541,12 +587,17 @@ if (contact) {
 
 const globalBack = document.getElementById('globalBack');
 let backFrame = 0;
+let lastBackColor = '';
 
 function syncBack() {
   const open = pages.find(p => p.classList.contains('is-open'));
   globalBack.classList.toggle('is-visible', !!open);
   if (open) {
-    globalBack.style.color = getComputedStyle(open).color;
+    const c = getComputedStyle(open).color;
+    if (c !== lastBackColor) {
+      globalBack.style.color = c;
+      lastBackColor = c;
+    }
     backFrame = requestAnimationFrame(syncBack);
   } else {
     backFrame = 0;
@@ -554,7 +605,8 @@ function syncBack() {
 }
 function startBackSync() { if (!backFrame) backFrame = requestAnimationFrame(syncBack); }
 
-pages.forEach(p => new MutationObserver(startBackSync).observe(p, { attributes: true, attributeFilter: ['class'] }));
+pages.forEach(p => new MutationObserver(startBackSync)
+  .observe(p, { attributes: true, attributeFilter: ['class'] }));
 startBackSync();
 
 const PHONE_LAYOUT = '(max-width: 720px), (max-aspect-ratio: 1/1)';
@@ -673,6 +725,25 @@ document.querySelectorAll('.rail').forEach(rail => {
     scrollRailTo(Math.min(1, Math.max(0, along / room)) * m.max, true);
   });
 });
+
+const aboutBox = document.querySelector('.about__scroll');
+if (aboutBox) {
+  let aboutWheelActive = false;
+  let aboutWheelTimer;
+  aboutBox.addEventListener('wheel', (e) => {
+    if (e.deltaY === 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    clearTimeout(aboutWheelTimer);
+    aboutWheelTimer = setTimeout(() => { aboutWheelActive = false; }, 120);
+    if (aboutWheelActive || animating) return;
+    aboutWheelActive = true;
+
+    const screens = [...aboutBox.querySelectorAll('.about__screen')];
+    const i = Math.round(aboutBox.scrollTop / aboutBox.clientHeight);
+    const next = screens[i + (e.deltaY > 0 ? 1 : -1)];
+    if (next) animateScroll(aboutBox, next.offsetTop, 900);
+  }, { passive: false });
+}
 
 const loader = document.getElementById('loader');
 if (loader) {
