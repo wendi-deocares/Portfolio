@@ -121,7 +121,7 @@ function setReading(page, on) {
   if (hero) hero.inert = on;
   if (more) {
     more.inert = !on;
-    if (on) more.scrollTop = 0;            // always start at the top of the text
+    if (on) more.scrollTop = 0;   
   }
 }
 
@@ -133,7 +133,7 @@ function resetPage(page) {
   const cover = page.querySelector('.about__photo');
   if (cover) cover.classList.remove('is-revealed');
 
-  // Projects: the photo column goes back to its starting photo
+  // photos
   const rail = page.querySelector('.rail');
   if (rail) {
     const photos = rail.querySelectorAll('.photo');
@@ -142,8 +142,6 @@ function resetPage(page) {
   }
 }
 
-// Finds the square that should grow into the page: a carousel square (.sq),
-// or the thumbnail inside a More Work item (.more__thumb).
 function morphSource(el) {
   if (!el) return null;
   if (el.classList.contains('sq')) return el;
@@ -164,10 +162,9 @@ function openPage(page, fromEl) {
 }
 
 
-// ---------- 4. THE COLOUR MORPH ----------
+//color
 function morphOpen(page, square) {
   const r = square.getBoundingClientRect();
-    // A gradient page has no background-color, so use its --page-bg-solid colour for the growing square.
   const pageStyle = getComputedStyle(page);
   let endColor = pageStyle.backgroundColor;
   if (endColor === 'rgba(0, 0, 0, 0)' || endColor === 'transparent') {
@@ -209,8 +206,6 @@ function morphOpen(page, square) {
   }, MORPH_MS);
 }
 
-// ---------- 4b. THE REVERSE MORPH: the page shrinks back into its square ----------
-// A page's own colour. Gradient pages have no plain colour, so they use --page-bg-solid.
 function pageColor(page) {
   const cs = getComputedStyle(page);
   let c = cs.backgroundColor;
@@ -220,13 +215,11 @@ function pageColor(page) {
   return c;
 }
 
-// Returns true if it ran the animation. `destId` is where we are going (e.g. "projects").
 function morphClose(destId) {
   if (reduceMotion) return false;
   const page = pages.find(p => p.classList.contains('is-open'));
   if (!page) return false;
 
-  // Find the square this page grew out of, and check it is on screen at full size.
   const origin = document.querySelector(`.slide a[href="#${page.id}"], .more__item[href="#${page.id}"]`);
   const square = morphSource(origin);
   if (!square) return false;
@@ -238,7 +231,6 @@ function morphClose(destId) {
   const r = square.getBoundingClientRect();
   if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) return false;
 
-  // A full-screen copy in the page's colour...
   const ghost = document.createElement('div');
   ghost.className = 'ghost';
   ghost.innerHTML = square.innerHTML;
@@ -253,19 +245,18 @@ function morphClose(destId) {
   const photo = ghost.querySelector('img');
   if (photo) {
     photo.style.opacity = '0';
-    photo.style.transitionDelay = (MORPH_MS * 0.4) + 'ms';     // the picture fades in near the end
+    photo.style.transitionDelay = (MORPH_MS * 0.4) + 'ms';    
   }
   document.body.appendChild(ghost);
 
-  // ...covers the page, so the page can disappear instantly underneath it.
   page.classList.add('is-instant');
   page.classList.remove('is-open');
   requestAnimationFrame(() => page.classList.remove('is-instant'));
   setTimeout(() => resetPage(page), MORPH_MS);
 
-  ghost.getBoundingClientRect();                                // lets the browser register the start point
+  ghost.getBoundingClientRect();
 
-  // ...then shrinks back onto the square.
+
   const sq = getComputedStyle(square);
   Object.assign(ghost.style, {
     top: r.top + 'px',
@@ -282,9 +273,8 @@ function morphClose(destId) {
 }
 
 
-// ---------- 5. CLICKS ----------
+//back
 document.addEventListener('click', (e) => {
-    // The one Back button: on READ MORE it goes up first, otherwise it closes the page.
   if (e.target.closest('#globalBack')) {
     e.preventDefault();
     const open = pages.find(p => p.classList.contains('is-open'));
@@ -303,7 +293,6 @@ document.addEventListener('click', (e) => {
     document.getElementById(hint.dataset.scroll).scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
-  // "Back" on a project page or About returns to wherever it was opened from.
   const backLink = e.target.closest('.page .back');
   if (backLink) {
     e.preventDefault();
@@ -311,7 +300,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // A photo in a project's photo column that is not in the middle glides to the middle.
   const photo = e.target.closest('.rail .photo');
   if (photo) scrollToCenter(photo.closest('.rail'), photo, 'smooth');
 
@@ -319,7 +307,6 @@ document.addEventListener('click', (e) => {
   if (!link) return;
   e.preventDefault();
 
-  // A square that is NOT in the middle just slides to the middle. It does not open.
   const slide = link.closest('.slide');
   if (slide && !slide.classList.contains('is-active')) {
     centerSlide(slide);
@@ -332,9 +319,7 @@ document.addEventListener('click', (e) => {
 window.addEventListener('popstate', () => show(location.hash.slice(1)));
 
 
-// ---------- 6. WHICH SLIDE / PHOTO IS IN THE MIDDLE? ----------
-// The carousel: a thin strip in the middle of the track.
-// Colour the Featured panel like the project page of the square in the middle.
+//track
 function setFeaturedColor(slide) {
   const link = slide.querySelector('a[href^="#"]');
   const page = link && document.getElementById(link.getAttribute('href').slice(1));
@@ -359,15 +344,12 @@ const slideObserver = new IntersectionObserver((entries) => {
 }, { root: track, rootMargin: '0px -45% 0px -45%', threshold: 0 });
 slides.forEach(s => slideObserver.observe(s));
 
-// The photo columns on the project pages: same idea. -45% on all sides leaves a small
-// box in the middle, so it works for the up/down column AND the sideways phone layout.
-document.querySelectorAll('.rail').forEach(rail => {// Palette names you can use in data-bg, and the text colour that reads well on each one.
+document.querySelectorAll('.rail').forEach(rail => {
 const BG_INK = { blue: 'cream', mint: 'ink', green: 'ink', cream: 'ink', ink: 'cream' };
 
-// Change the page colour to match the photo in the middle.
 function setPageColor(page, photo) {
   const bg = photo.dataset.bg;
-  if (!bg) {                                       // no colour given: go back to the page's normal theme colour
+  if (!bg) {                                     
     page.style.removeProperty('--page-bg');
     page.style.removeProperty('--page-ink');
     return;
@@ -379,8 +361,6 @@ function setPageColor(page, photo) {
   else page.style.removeProperty('--page-ink');
 }
 
-// The photo columns on the project pages: the photo in the middle gets "is-active"
-// and the page takes on that photo's colour.
 document.querySelectorAll('.rail').forEach(rail => {
   const page = rail.closest('.page');
   const obs = new IntersectionObserver((entries) => {
@@ -394,19 +374,18 @@ document.querySelectorAll('.rail').forEach(rail => {
 });
 
 
-// ---------- 7. MOUSE WHEEL AND KEYBOARD ----------
+// mouse
 let wheelActive = false;
 let wheelTimer;
 scroller.addEventListener('wheel', (e) => {
   if (e.deltaY === 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
-  // Inside the More Work grid: let the grid scroll itself while it still can.
   const grid = e.target.closest('.more__grid');
   if (grid) {
     const canScroll = e.deltaY > 0
-      ? grid.scrollTop + grid.clientHeight < grid.scrollHeight - 1   // room left below
-      : grid.scrollTop > 0;                                          // room left above
-    if (canScroll) return;     // let the browser scroll the grid
+      ? grid.scrollTop + grid.clientHeight < grid.scrollHeight - 1
+      : grid.scrollTop > 0;
+    if (canScroll) return;
   }
 
   e.preventDefault();
@@ -417,7 +396,7 @@ scroller.addEventListener('wheel', (e) => {
 
     const direction = e.deltaY > 0 ? 1 : -1;
   if (onFeatured()) {
-    if (!stepSlide(direction)) stepPanel(direction);   // after the last slide, scroll on to the next panel
+    if (!stepSlide(direction)) stepPanel(direction);
   } else {
     stepPanel(direction);
   }
@@ -440,7 +419,7 @@ document.addEventListener('keydown', (e) => {
       else if (reading) {
         e.preventDefault();
         const more = openPageEl.querySelector('.page__more');
-        if (more.scrollTop <= 0) setReading(openPageEl, false);              // at the top: go back to the photos
+        if (more.scrollTop <= 0) setReading(openPageEl, false);
         else more.scrollBy({ top: -80, behavior: 'smooth' });
       }
     }
@@ -452,8 +431,6 @@ document.addEventListener('keydown', (e) => {
   else if (onFeatured() && e.key === 'ArrowLeft') stepSlide(-1);
 });
 
-
-// ---------- 8. KEEP THE ADDRESS BAR IN SYNC WHILE SCROLLING ----------
 const panelObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) document.body.dataset.panel = entry.target.id;
@@ -464,22 +441,18 @@ const panelObserver = new IntersectionObserver((entries) => {
 }, { root: scroller, threshold: 0.6 });
 document.querySelectorAll('.panel').forEach(p => panelObserver.observe(p));
 
-
-// ---------- 9. START-UP: MIDDLE SLIDE + REMEMBER POSITION ----------
 const SLIDE_KEY = 'wd-portfolio-slide-v2';
 
-// Becomes true the moment the visitor touches anything. After that we never reposition.
 let userMoved = false;
 ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev =>
   window.addEventListener(ev, () => { userMoved = true; }, { passive: true, capture: true })
 );
 
-// Which slide to start on: the one saved last time, otherwise the middle one.
 let startIndex = Math.floor(slides.length / 2);
 try {
   const saved = parseInt(localStorage.getItem(SLIDE_KEY), 10);
   if (slides[saved]) startIndex = saved;
-} catch (err) { /* storage blocked: just use the middle */ }
+} catch (err) {}
 
 function placeAll() {
   if (userMoved) return;
@@ -491,8 +464,6 @@ function placeAll() {
   });
 }
 
-// Fonts, images and the browser's snapping can all move things after the first jump,
-// so keep re-centering every 100ms for the first 2 seconds (stops as soon as you touch anything).
 placeAll();
 let tries = 0;
 const placer = setInterval(() => {
@@ -502,7 +473,6 @@ const placer = setInterval(() => {
 window.addEventListener('load', placeAll);
 if (document.fonts) document.fonts.ready.then(placeAll);
 
-// Remember the slide in the middle (saved shortly after scrolling stops).
 let saveTimer;
 function saveSlide() {
   const i = activeIndex();
@@ -516,7 +486,6 @@ track.addEventListener('scroll', () => {
 });
 window.addEventListener('pagehide', saveSlide);
 
-// A link like Portfolio.html#projects or #tekno opens the right place straight away.
 const startId = location.hash.slice(1);
 if (startId && startId !== 'home') {
   const target = document.getElementById(startId);
@@ -528,8 +497,6 @@ if (startId && startId !== 'home') {
   }
 }
 
-// ---------- 10. ABOUT PHOTO: TAP TO REVEAL ON TOUCH SCREENS ----------
-// A mouse uses :hover in the CSS. A phone has no hover, so a tap toggles the reveal instead.
 const aboutPhoto = document.querySelector('.about__photo');
 if (aboutPhoto) {
   const hasMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -541,7 +508,6 @@ if (aboutPhoto) {
   });
 }
 
-// ---------- 11. CONTACT FOOTER: TAP TO OPEN ON TOUCH SCREENS ----------
 const contact = document.querySelector('.contact');
 if (contact) {
   const contactBtn = contact.querySelector('.contact__btn');
@@ -556,7 +522,6 @@ if (contact) {
       contactBtn.setAttribute('aria-expanded', 'false');
     }
   });
-  // After pressing a social link, close the panel and drop focus, so it is shut when you come back.
   }
   
   if (contact) {
@@ -567,15 +532,12 @@ if (contact) {
     });
   });
 
-  // Coming back to the tab (or the browser's back button) always finds the panel closed.
   window.addEventListener('pageshow', () => {
     contact.classList.remove('is-open');
     if (contact.contains(document.activeElement)) document.activeElement.blur();
   });
 }
 
-// ---------- 12. ONE BACK BUTTON FOR EVERY HIDDEN PAGE ----------
-// Shows while a page is open and copies that page's text colour (even while it fades or turns dark).
 const globalBack = document.getElementById('globalBack');
 let backFrame = 0;
 
@@ -594,10 +556,7 @@ function startBackSync() { if (!backFrame) backFrame = requestAnimationFrame(syn
 pages.forEach(p => new MutationObserver(startBackSync).observe(p, { attributes: true, attributeFilter: ['class'] }));
 startBackSync();
 
-// ---------- 13. THE PHOTO COLUMN'S OWN SCROLLBAR ----------
-// Desktop: a thin vertical bar next to the title. Phones: a thin horizontal bar above the text.
-// The moving part follows how far the photo column has scrolled, and can be dragged.
-const PHONE_LAYOUT = '(max-width: 720px), (max-aspect-ratio: 1/1)';   // same as the CSS breakpoint
+const PHONE_LAYOUT = '(max-width: 720px), (max-aspect-ratio: 1/1)';
 
 document.querySelectorAll('.rail').forEach(rail => {
   const holder = rail.closest('.page').querySelector('.detail__text');
@@ -613,7 +572,6 @@ document.querySelectorAll('.rail').forEach(rail => {
 
   const horizontal = () => window.matchMedia(PHONE_LAYOUT).matches;
 
-  // Everything below works out the numbers for whichever direction is in use.
   function metrics() {
     const h = horizontal();
     return {
@@ -626,8 +584,7 @@ document.querySelectorAll('.rail').forEach(rail => {
       thumbLen: h ? thumb.offsetWidth : thumb.offsetHeight,
     };
   }
-    // How far the column really travels: from the first photo centred to the last photo centred.
-  // (The empty spacers at the ends are ignored, so one photo = nothing to scroll.)
+
   function travel() {
     const photos = rail.querySelectorAll('.photo');
     if (photos.length < 2) return 0;
@@ -642,7 +599,7 @@ document.querySelectorAll('.rail').forEach(rail => {
     const m = metrics();
     if (!m.track) return;
     const nothingToScroll = m.max <= 1 || travel() <= 1;
-    bar.style.visibility = nothingToScroll ? 'hidden' : '';  // nothing to scroll: hide the bar
+    bar.style.visibility = nothingToScroll ? 'hidden' : '';
     if (nothingToScroll) return;
     const size = Math.max(28, m.track * m.view / m.total);
     const pos = (m.scroll / m.max) * (m.track - size);
@@ -664,7 +621,6 @@ document.querySelectorAll('.rail').forEach(rail => {
   window.addEventListener('load', update);
   update();
 
-  // ----- Make the bar interactive -----
   let dragging = false;
   let startPoint = 0;
   let startScroll = 0;
@@ -675,16 +631,15 @@ document.querySelectorAll('.rail').forEach(rail => {
     rail.scrollTo(horizontal() ? { left: value, behavior } : { top: value, behavior });
   }
 
-  // Drag the moving part
   thumb.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     e.stopPropagation();
     dragging = true;
     startPoint = point(e);
     startScroll = metrics().scroll;
-    thumb.setPointerCapture(e.pointerId);     // keep following the finger or mouse even if it leaves the bar
-    rail.style.scrollSnapType = 'none';       // no snapping while dragging...
-    rail.style.scrollBehavior = 'auto';       // ...and no gliding
+    thumb.setPointerCapture(e.pointerId);
+    rail.style.scrollSnapType = 'none';
+    rail.style.scrollBehavior = 'auto';
     bar.classList.add('is-dragging');
   });
 
@@ -699,7 +654,7 @@ document.querySelectorAll('.rail').forEach(rail => {
   function stopDrag() {
     if (!dragging) return;
     dragging = false;
-    rail.style.scrollSnapType = '';           // snapping comes back, so the column settles on a photo
+    rail.style.scrollSnapType = ''; 
     rail.style.scrollBehavior = '';
     bar.classList.remove('is-dragging');
   }
@@ -707,7 +662,6 @@ document.querySelectorAll('.rail').forEach(rail => {
   thumb.addEventListener('pointercancel', stopDrag);
   thumb.addEventListener('lostpointercapture', stopDrag);
 
-  // Tap or click anywhere on the track: glide there
   bar.addEventListener('pointerdown', (e) => {
     if (e.target === thumb) return;
     const m = metrics();
@@ -719,20 +673,16 @@ document.querySelectorAll('.rail').forEach(rail => {
   });
 });
 
-// ---------- 14. LOADING ANIMATION ----------
-// Steps through the colours, ends on the page's own colour, then fades out.
 const loader = document.getElementById('loader');
 if (loader) {
-  const COLORS = ['#368ed8', '#9debd6', '#8fdd9d', '#fcffcf'];   // add, remove or reorder colours here
-  const STEP_MS = 450;                                            // how long each colour stays
+  const COLORS = ['#368ed8', '#9debd6', '#8fdd9d', '#fcffcf']; 
+  const STEP_MS = 450;
 
-  // Skip it for visitors who prefer less motion, or who open a link straight to a project or About.
   const skip = reduceMotion || (location.hash && location.hash !== '#home');
 
   if (skip) {
     loader.remove();
   } else {
-    // "Loaded" = the page, its images and its fonts have arrived (but never wait more than 8 seconds).
     const pageLoaded = new Promise(resolve => {
       if (document.readyState === 'complete') resolve();
       else window.addEventListener('load', resolve, { once: true });
@@ -740,7 +690,6 @@ if (loader) {
     const loaded = Promise.race([pageLoaded, new Promise(resolve => setTimeout(resolve, 8000))]);
 
     function finish() {
-      // Last colour: the real page colour
       loader.style.backgroundColor = getComputedStyle(document.body).backgroundColor;
       setTimeout(() => {
         loader.classList.add('is-done');
@@ -755,7 +704,7 @@ if (loader) {
         loader.style.backgroundColor = COLORS[i];
       } else {
         clearInterval(timer);
-        loaded.then(finish);               // waits here if the page is still loading
+        loaded.then(finish);
       }
     }, STEP_MS);
   }
