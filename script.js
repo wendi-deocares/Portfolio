@@ -1,26 +1,13 @@
-/* ==========================================================
-   script.js: page switching, the colour morph, the carousel,
-   the photo columns, and remembering where you were.
-   JavaScript only decides WHEN to add or remove classes.
-   The CSS decides how it LOOKS.
-   ========================================================== */
-
-// ---------- 1. GRAB THE ELEMENTS WE NEED ----------
 const scroller = document.getElementById('scroller');
-const featured = document.getElementById('featured');
+const projects = document.getElementById('projects');
 const track = document.getElementById('track');
 
 const slides = [...track.querySelectorAll('.slide')];
 const pages = [...document.querySelectorAll('.page')];
-
-// Animation lengths in milliseconds. KEEP IN SYNC with --fade and --morph in style.css.
 const FADE_MS = 400;
 const MORPH_MS = 700;
-
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
-// ---------- 2. SMALL HELPER FUNCTIONS ----------
 function anyPageOpen() {
   return pages.some(p => p.classList.contains('is-open'));
 }
@@ -32,26 +19,22 @@ function activeIndex() {
 function scrollToPanel(id) {
   document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
 }
+const panels = [...document.querySelectorAll('.panel')];
 
-const panels = [...document.querySelectorAll('.panel')];   // Home, Featured, More...
-
-// Which panel are we on? (0 = Home, 1 = Featured, 2 = More...)
+// panel rn
 function panelIndex() {
   return Math.round(scroller.scrollTop / scroller.clientHeight);
 }
 
 function onFeatured() {
-  return panelIndex() === panels.indexOf(featured);
+  return panelIndex() === panels.indexOf(projects);
 }
 
-// Glide to the panel above (-1) or below (+1), if there is one.
 function stepPanel(direction) {
   const next = panels[panelIndex() + direction];
   if (next) scrollToPanel(next.id);
 }
 
-// Work out how far `item` is from the exact centre of `box`, then scroll `box` by that amount.
-// Works sideways AND up/down. `behavior` is 'smooth' (glide) or 'instant' (jump).
 function scrollToCenter(box, item, behavior) {
   const b = box.getBoundingClientRect();
   const i = item.getBoundingClientRect();
@@ -73,25 +56,20 @@ function stepSlide(direction) {
   return true;
 }
 
-
-// ---------- 3. NAVIGATION ("router") ----------
-// Did the visitor open the current page by pressing something on the site?
-// If so, "Back" can use the browser history and return to wherever they came from.
+//back
 let cameFromApp = false;
 
 function go(id, fromEl) {
   if (location.hash === '#' + id) return;
-  if (pages.some(p => p.id === id)) cameFromApp = true;   // opening a project page or About
+  if (pages.some(p => p.id === id)) cameFromApp = true;
   history.pushState(null, '', '#' + id);
   show(id, fromEl);
 }
 
-// Close a project page / About and return to where it was opened from.
-// `fallbackId` is used only if the page was opened directly from a link (no history to go back to).
 function goBack(fallbackId) {
   if (cameFromApp) {
     cameFromApp = false;
-    history.back();                  // popstate below then shows the place we came from
+    history.back();                  
   } else {
     go(fallbackId);
   }
@@ -103,7 +81,7 @@ function show(id, fromEl) {
   if (page) {
     openPage(page, fromEl);
   } else {
-    if (!morphClose(id)) closePages();     // shrink back into the square, or the normal fade if that isn't possible
+    if (!morphClose(id)) closePages();     
     scrollToPanel(id);
   }
 }
@@ -125,13 +103,15 @@ function setReading(page, on) {
   if (more) more.inert = !on;
 }
 
-function closePages(except = null, delay = 0) {
-  pages.forEach(p => {
-    if (p !== except && p.classList.contains('is-open')) {
-      setTimeout(() => p.classList.remove('is-open'), delay);
-      setTimeout(() => resetPage(p), delay + MORPH_MS);
-    }
-  });
+function setReading(page, on) {
+  page.classList.toggle('is-reading', on);
+  const hero = page.querySelector('.page__hero');
+  const more = page.querySelector('.page__more');
+  if (hero) hero.inert = on;
+  if (more) {
+    more.inert = !on;
+    if (on) more.scrollTop = 0;       
+  }
 }
 
 function setReading(page, on) {
@@ -139,13 +119,27 @@ function setReading(page, on) {
   const hero = page.querySelector('.page__hero');
   const more = page.querySelector('.page__more');
   if (hero) hero.inert = on;
-  if (more) more.inert = !on;
+  if (more) {
+    more.inert = !on;
+    if (on) more.scrollTop = 0;            // always start at the top of the text
+  }
 }
 
 function resetPage(page) {
   setReading(page, false);
+
   const box = page.querySelector('.about__scroll');
   if (box) box.scrollTo({ top: 0, behavior: 'instant' });
+  const cover = page.querySelector('.about__photo');
+  if (cover) cover.classList.remove('is-revealed');
+
+  // Projects: the photo column goes back to its starting photo
+  const rail = page.querySelector('.rail');
+  if (rail) {
+    const photos = rail.querySelectorAll('.photo');
+    const start = rail.querySelector('.photo--main') || photos[Math.floor(photos.length / 2)];
+    if (start) scrollToCenter(rail, start, 'instant');
+  }
 }
 
 // Finds the square that should grow into the page: a carousel square (.sq),
@@ -226,7 +220,7 @@ function pageColor(page) {
   return c;
 }
 
-// Returns true if it ran the animation. `destId` is where we are going (e.g. "featured").
+// Returns true if it ran the animation. `destId` is where we are going (e.g. "projects").
 function morphClose(destId) {
   if (reduceMotion) return false;
   const page = pages.find(p => p.classList.contains('is-open'));
@@ -296,7 +290,7 @@ document.addEventListener('click', (e) => {
     const open = pages.find(p => p.classList.contains('is-open'));
     if (!open) return;
     if (open.classList.contains('is-reading')) setReading(open, false);
-    else goBack(open.dataset.back || 'featured');
+    else goBack(open.dataset.back || 'projects');
     return;
   }
     const readMore = e.target.closest('.readmore');
@@ -351,10 +345,10 @@ function setFeaturedColor(slide) {
   const bg  = slide.dataset.bg  || pick('--page-bg-solid') || pick('--page-bg');
   const ink = slide.dataset.ink || pick('--page-ink');
 
-  if (bg && !bg.includes('gradient')) document.documentElement.style.setProperty('--featured-ink', bg);
-  else document.documentElement.style.removeProperty('--featured-ink');
-  if (ink) document.documentElement.style.setProperty('--featured-bg', ink);
-  else document.documentElement.style.removeProperty('--featured-ink');
+  if (bg && !bg.includes('gradient')) document.documentElement.style.setProperty('--projects-ink', bg);
+  else document.documentElement.style.removeProperty('--projects-ink');
+  if (ink) document.documentElement.style.setProperty('--projects-bg', ink);
+  else document.documentElement.style.removeProperty('--projects-ink');
 }
 
 const slideObserver = new IntersectionObserver((entries) => {
@@ -436,13 +430,19 @@ document.addEventListener('keydown', (e) => {
     const aboutScroll = openPageEl.querySelector('.about__scroll');
     if (e.key === 'Escape') {
       if (reading) setReading(openPageEl, false);
-      else goBack(openPageEl.dataset.back || 'featured');
+      else goBack(openPageEl.dataset.back || 'projects');
     } else if (e.key === 'ArrowDown' && !e.target.closest('.rail')) {
       if (aboutScroll) { e.preventDefault(); document.getElementById('aboutMV').scrollIntoView({ behavior: 'smooth' }); }
       else if (!reading && openPageEl.querySelector('.readmore')) { e.preventDefault(); setReading(openPageEl, true); }
+      else if (reading) { e.preventDefault(); openPageEl.querySelector('.page__more').scrollBy({ top: 80, behavior: 'smooth' }); }
     } else if (e.key === 'ArrowUp' && !e.target.closest('.rail')) {
       if (aboutScroll) { e.preventDefault(); document.getElementById('aboutIntro').scrollIntoView({ behavior: 'smooth' }); }
-      else if (reading) { e.preventDefault(); setReading(openPageEl, false); }
+      else if (reading) {
+        e.preventDefault();
+        const more = openPageEl.querySelector('.page__more');
+        if (more.scrollTop <= 0) setReading(openPageEl, false);              // at the top: go back to the photos
+        else more.scrollBy({ top: -80, behavior: 'smooth' });
+      }
     }
     return;
   }
@@ -516,12 +516,12 @@ track.addEventListener('scroll', () => {
 });
 window.addEventListener('pagehide', saveSlide);
 
-// A link like Portfolio.html#featured or #tekno opens the right place straight away.
+// A link like Portfolio.html#projects or #tekno opens the right place straight away.
 const startId = location.hash.slice(1);
 if (startId && startId !== 'home') {
   const target = document.getElementById(startId);
   if (pages.some(p => p.id === startId)) {
-    featured.scrollIntoView({ behavior: 'instant' });   // Featured sits behind a project page
+    projects.scrollIntoView({ behavior: 'instant' });   // Featured sits behind a project page
     show(startId);
   } else if (target && target.classList.contains('panel')) {
     target.scrollIntoView({ behavior: 'instant' });     // Featured or More
@@ -532,8 +532,12 @@ if (startId && startId !== 'home') {
 // A mouse uses :hover in the CSS. A phone has no hover, so a tap toggles the reveal instead.
 const aboutPhoto = document.querySelector('.about__photo');
 if (aboutPhoto) {
+  const hasMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   aboutPhoto.addEventListener('click', () => {
-    if (window.matchMedia('(hover: none)').matches) aboutPhoto.classList.toggle('is-revealed');
+    if (!hasMouse()) aboutPhoto.classList.toggle('is-revealed');      // tap to open, tap again to close
+  });
+  document.addEventListener('click', (e) => {
+    if (!hasMouse() && !aboutPhoto.contains(e.target)) aboutPhoto.classList.remove('is-revealed');   // tap anywhere else to close
   });
 }
 
@@ -591,7 +595,10 @@ pages.forEach(p => new MutationObserver(startBackSync).observe(p, { attributes: 
 startBackSync();
 
 // ---------- 13. THE PHOTO COLUMN'S OWN SCROLLBAR ----------
-// A thin bar next to the title. The moving part follows how far the photo column has scrolled.
+// Desktop: a thin vertical bar next to the title. Phones: a thin horizontal bar above the text.
+// The moving part follows how far the photo column has scrolled, and can be dragged.
+const PHONE_LAYOUT = '(max-width: 720px), (max-aspect-ratio: 1/1)';   // same as the CSS breakpoint
+
 document.querySelectorAll('.rail').forEach(rail => {
   const holder = rail.closest('.page').querySelector('.detail__text');
   if (!holder) return;
@@ -604,15 +611,50 @@ document.querySelectorAll('.rail').forEach(rail => {
   bar.appendChild(thumb);
   holder.appendChild(bar);
 
+  const horizontal = () => window.matchMedia(PHONE_LAYOUT).matches;
+
+  // Everything below works out the numbers for whichever direction is in use.
+  function metrics() {
+    const h = horizontal();
+    return {
+      h,
+      max: h ? rail.scrollWidth - rail.clientWidth : rail.scrollHeight - rail.clientHeight,
+      view: h ? rail.clientWidth : rail.clientHeight,
+      total: h ? rail.scrollWidth : rail.scrollHeight,
+      scroll: h ? rail.scrollLeft : rail.scrollTop,
+      track: h ? bar.clientWidth : bar.clientHeight,
+      thumbLen: h ? thumb.offsetWidth : thumb.offsetHeight,
+    };
+  }
+    // How far the column really travels: from the first photo centred to the last photo centred.
+  // (The empty spacers at the ends are ignored, so one photo = nothing to scroll.)
+  function travel() {
+    const photos = rail.querySelectorAll('.photo');
+    if (photos.length < 2) return 0;
+    const a = photos[0];
+    const b = photos[photos.length - 1];
+    return horizontal()
+      ? (b.offsetLeft + b.offsetWidth / 2) - (a.offsetLeft + a.offsetWidth / 2)
+      : (b.offsetTop + b.offsetHeight / 2) - (a.offsetTop + a.offsetHeight / 2);
+  }
+
   function update() {
-    const max = rail.scrollHeight - rail.clientHeight;     // how far the column can scroll
-    const track = bar.clientHeight;
-    if (!track) return;
-    bar.style.visibility = max <= 1 ? 'hidden' : '';        // nothing to scroll: hide the bar
-    if (max <= 1) return;
-    const size = Math.max(28, track * rail.clientHeight / rail.scrollHeight);
-    thumb.style.height = size + 'px';
-    thumb.style.translate = '0 ' + (rail.scrollTop / max) * (track - size) + 'px';
+    const m = metrics();
+    if (!m.track) return;
+    const nothingToScroll = m.max <= 1 || travel() <= 1;
+    bar.style.visibility = nothingToScroll ? 'hidden' : '';  // nothing to scroll: hide the bar
+    if (nothingToScroll) return;
+    const size = Math.max(28, m.track * m.view / m.total);
+    const pos = (m.scroll / m.max) * (m.track - size);
+    if (m.h) {
+      thumb.style.width = size + 'px';
+      thumb.style.height = '';
+      thumb.style.translate = pos + 'px 0';
+    } else {
+      thumb.style.height = size + 'px';
+      thumb.style.width = '';
+      thumb.style.translate = '0 ' + pos + 'px';
+    }
   }
 
   rail.addEventListener('scroll', update, { passive: true });
@@ -622,19 +664,25 @@ document.querySelectorAll('.rail').forEach(rail => {
   window.addEventListener('load', update);
   update();
 
-    // ----- Make the bar interactive -----
+  // ----- Make the bar interactive -----
   let dragging = false;
-  let startY = 0;
-  let startTop = 0;
+  let startPoint = 0;
+  let startScroll = 0;
+  const point = (e) => (horizontal() ? e.clientX : e.clientY);
+
+  function scrollRailTo(value, smooth) {
+    const behavior = smooth ? 'smooth' : 'auto';
+    rail.scrollTo(horizontal() ? { left: value, behavior } : { top: value, behavior });
+  }
 
   // Drag the moving part
   thumb.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     e.stopPropagation();
     dragging = true;
-    startY = e.clientY;
-    startTop = rail.scrollTop;
-    thumb.setPointerCapture(e.pointerId);     // keep following the mouse even if it leaves the bar
+    startPoint = point(e);
+    startScroll = metrics().scroll;
+    thumb.setPointerCapture(e.pointerId);     // keep following the finger or mouse even if it leaves the bar
     rail.style.scrollSnapType = 'none';       // no snapping while dragging...
     rail.style.scrollBehavior = 'auto';       // ...and no gliding
     bar.classList.add('is-dragging');
@@ -642,10 +690,10 @@ document.querySelectorAll('.rail').forEach(rail => {
 
   thumb.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    const max = rail.scrollHeight - rail.clientHeight;
-    const room = bar.clientHeight - thumb.offsetHeight;
+    const m = metrics();
+    const room = m.track - m.thumbLen;
     if (room <= 0) return;
-    rail.scrollTop = startTop + (e.clientY - startY) * (max / room);
+    scrollRailTo(startScroll + (point(e) - startPoint) * (m.max / room), false);
   });
 
   function stopDrag() {
@@ -659,14 +707,56 @@ document.querySelectorAll('.rail').forEach(rail => {
   thumb.addEventListener('pointercancel', stopDrag);
   thumb.addEventListener('lostpointercapture', stopDrag);
 
-  // Click anywhere on the track: glide there
+  // Tap or click anywhere on the track: glide there
   bar.addEventListener('pointerdown', (e) => {
     if (e.target === thumb) return;
-    const max = rail.scrollHeight - rail.clientHeight;
-    const room = bar.clientHeight - thumb.offsetHeight;
+    const m = metrics();
+    const room = m.track - m.thumbLen;
     if (room <= 0) return;
-    const y = e.clientY - bar.getBoundingClientRect().top - thumb.offsetHeight / 2;
-    const ratio = Math.min(1, Math.max(0, y / room));
-    rail.scrollTo({ top: ratio * max, behavior: 'smooth' });
+    const rect = bar.getBoundingClientRect();
+    const along = point(e) - (m.h ? rect.left : rect.top) - m.thumbLen / 2;
+    scrollRailTo(Math.min(1, Math.max(0, along / room)) * m.max, true);
   });
 });
+
+// ---------- 14. LOADING ANIMATION ----------
+// Steps through the colours, ends on the page's own colour, then fades out.
+const loader = document.getElementById('loader');
+if (loader) {
+  const COLORS = ['#368ed8', '#9debd6', '#8fdd9d', '#fcffcf'];   // add, remove or reorder colours here
+  const STEP_MS = 450;                                            // how long each colour stays
+
+  // Skip it for visitors who prefer less motion, or who open a link straight to a project or About.
+  const skip = reduceMotion || (location.hash && location.hash !== '#home');
+
+  if (skip) {
+    loader.remove();
+  } else {
+    // "Loaded" = the page, its images and its fonts have arrived (but never wait more than 8 seconds).
+    const pageLoaded = new Promise(resolve => {
+      if (document.readyState === 'complete') resolve();
+      else window.addEventListener('load', resolve, { once: true });
+    }).then(() => (document.fonts ? document.fonts.ready : null));
+    const loaded = Promise.race([pageLoaded, new Promise(resolve => setTimeout(resolve, 8000))]);
+
+    function finish() {
+      // Last colour: the real page colour
+      loader.style.backgroundColor = getComputedStyle(document.body).backgroundColor;
+      setTimeout(() => {
+        loader.classList.add('is-done');
+        setTimeout(() => loader.remove(), 700);
+      }, STEP_MS);
+    }
+
+    let i = 0;
+    const timer = setInterval(() => {
+      i++;
+      if (i < COLORS.length) {
+        loader.style.backgroundColor = COLORS[i];
+      } else {
+        clearInterval(timer);
+        loaded.then(finish);               // waits here if the page is still loading
+      }
+    }, STEP_MS);
+  }
+}

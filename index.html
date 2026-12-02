@@ -10,134 +10,242 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+  
+  <div class="loader" id="loader" aria-hidden="true"></div>
+  <noscript><style>.loader { display: none; }</style></noscript>
   
   <main class="scroller" id="scroller">
     
-    <!-- PANEL 1: HOME -->
+    <!-- home  -->
     <section class="panel home" id="home">
-      <!-- Pressing the logo scrolls down to the featured work (href="#featured") -->
-      <a class="home__logo" href="#projects" aria-label="Your Name: view featured work">
-        <!-- Replace assets/logo.svg with your logo file -->
-        <img src="assets/WDLOGO.png" alt="Your Name logo"></a>
+      <a class="home__logo" href="#projects" aria-label="Your Name: view projects">
+        <img src="assets/WDLOGO.webp" alt="Wendi logo"></a>
       <a class="about-btn" href="#about" aria-label="About me">
       <span class="about-icon"></span></a>
       <p class="home__tagline">Graphic Designer &amp; Illustrator</p>
     </section>
 
-    <!-- PANEL 2: FEATURED WORK -->
-    <section class="panel featured" id="featured">
+    <!-- projects -->
+    <section class="panel projects" id="projects">
       <a class="back" href="#home">HOME</a>
       <h2 class="projects__title">PROJECTS</h2>
-      <!--
-        THE TRACK scrolls sideways (swipe, trackpad, mouse wheel, or arrow keys).
-        Each .slide holds a project name, the square, and a caption.
-        TO ADD A PROJECT: copy one .slide, change the text, the href and the colour class,
-        then copy one project page below and give it the same id as the href.
-      -->
       <div class="track" id="track">
         
         <div class="slide">
           <a class="sq ph-mint" href="#bgStudies" aria-label="Open project: BG Studies">
-            <img src="assets/Background Studies/Project (20261126104815) 2.png" alt="Batch 22">
+            <img src="assets/Background Studies/Project (20261126104815) 2.webp" alt="Batch 22">
           </a>
-          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+          <p class="slide__blurb">Background and environment designs</p>
         </div>
 
         <div class="slide">
           <a class="sq ph-blue" href="#monsterGirl" aria-label="Open project: Monster Girl">
-            <img src="assets/Monster Girl/thumbnail.png" alt="Batch 22">
+            <img src="assets/Monster Girl/thumbnail.webp" alt="monster girl">
           </a>
           </a>
-          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+          <p class="slide__blurb">An illustration of a fantasy being in a Filipino jeepney setting</p>
         </div>
 
         <div class="slide">
           <a class="sq ph-blue" href="#batch22" aria-label="Open project: Batch 22 Vanguard">
-            <img src="assets/Batch 22_Vanguard/Batch 22_Avant_Garde.png" alt="Batch 22">
+            <img src="assets/Batch 22_Vanguard/Batch 22_Avant_Garde.webp" alt="Batch 22">
           </a>
-          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
-          </div>
+          <p class="slide__blurb">Batch 22: Vanguard, LINK.exe 2025 Photo and Video ID Branding</p>
+        </div>
+
+        <div class="slide">
+          <a class="sq ph-blue" href="#Adult" aria-label="Open project: Im an Adult">
+            <img src="assets/In a Blink of an Eye, I'm an Adult/4.webp" alt="Adult">
+          </a>
+          <p class="slide__blurb">In a Blink of an Eye, I'm an Adult - Blender project</p>
+        </div>
 
         <div class="slide">
           <a class="sq ph-green" href="#goti" aria-label="Open project: GOTI">
-            <img src="assets/Game of the Immortals/Not Poster size/MORE ITEMS.png" alt="Batch 22">
+            <img src="assets/Game of the Immortals/Not Poster size/MORE ITEMS.webp" alt="Goti">
           </a>
-          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+          <p class="slide__blurb">Game of the Immortals social media graphics and posters</p>
         </div>
 
         <div class="slide">
           <a class="sq ph-mint" href="#tekno" aria-label="Open project: Project TEKNO">
-            <img src="assets/Tekno/6.png" alt="tekno">
+            <img src="assets/Tekno/6.webp" alt="tekno">
           </a>
-          <p class="slide__blurb">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+          <p class="slide__blurb">Project Tekno, LINK.exe extension project branding and graphics</p>
         </div>
       </div>
     </section>
     
-        <!-- PANEL 3: MORE WORK -->
-    <!-- TO ADD A WORK: copy one .more__item. Change the href to a project page id, the colour class
-         (or put an <img src="..." alt="..."> inside .more__thumb), the name and the blurb. -->
+    <!-- more -->
     <section class="panel more theme-blue" id="more">
-      <a class="back" href="#featured">FEATURED</a>
+      <a class="back" href="#projects">PROJECTS</a>
       <h2 class="more__title">OTHER WORKS</h2>
       <div class="more__grid" id="grid">
 
         <a class="more__item" href="#one">
-          <span class="more__thumb ph-mint"></span>
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/1.webp" alt="other1">
+          </span>
           <h3>Project Name</h3>
           <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
         </a>
 
         <a class="more__item" href="#two">
-          <span class="more__thumb ph-green"></span>
+          <span class="more__thumb ph-green">
+            <img src="assets/other works/2.1.webp" alt="other2">
+          </span>
           <h3>Project Name</h3>
           <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
         </a>
 
         <a class="more__item" href="#three">
-          <span class="more__thumb ph-mint"></span>
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/3.1.webp" alt="other3">
+          </span>
           <h3>Project Name</h3>
           <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
         </a>
 
-        <a class="more__item" href="#three">
-          <span class="more__thumb ph-mint"></span>
+        <a class="more__item" href="#four">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/4.webp" alt="other4">
+          </span>
           <h3>Project Name</h3>
           <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
         </a>
 
-        <a class="more__item" href="#three">
-          <span class="more__thumb ph-mint"></span>
+        <a class="more__item" href="#five">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/5.1.webp" alt="other5">
+          </span>
           <h3>Project Name</h3>
           <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
         </a>
 
-        <a class="more__item" href="#three">
-          <span class="more__thumb ph-mint"></span>
+        <a class="more__item" href="#six">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/6.1.webp" alt="other6">
+          </span>
           <h3>Project Name</h3>
           <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
         </a>
 
-        <a class="more__item" href="#three">
-          <span class="more__thumb ph-mint"></span>
+        <a class="more__item" href="#seven">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/7.1.webp" alt="other7">
+          </span>
           <h3>Project Name</h3>
           <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
         </a>
 
-        <a class="more__item" href="#three">
-          <span class="more__thumb ph-mint"></span>
+        <a class="more__item" href="#eight">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/8.webp" alt="other8">
+          </span>
           <h3>Project Name</h3>
           <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
         </a>
 
-      </div>
+        <a class="more__item" href="#nine">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/9.1.webp" alt="other9">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#ten">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/10.webp" alt="other10">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#eleven">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/11cuadro1.webp" alt="other11">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#twelve">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/12thesis1.webp" alt="other12">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#thirteen">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/13.webp" alt="other13">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#fourteen">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/14.1.webp" alt="other14">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#fifteen">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/15.webp" alt="other15">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#sixteen">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/16.webp" alt="other16">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#seventeen">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/17.webp" alt="other17">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#eighteen">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/18.1.webp" alt="other18">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#nineteen">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/19.1.webp" alt="other19">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+
+        <a class="more__item" href="#twenty">
+          <span class="more__thumb ph-mint">
+            <img src="assets/other works/20.1.webp" alt="other20">
+          </span>
+          <h3>Project Name</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et</p>
+        </a>
+    </div>
     </section>
   </main>
   
-  <!-- ============ PROJECT PAGES ============ -->
-  <!-- Hidden until opened. The theme class sets the page colour, and it should match the square's colour so the morph looks seamless. -->
-
+  <!-- project pages -->
   <section class="page detail theme-goti" id="goti">
     <a class="about-btn" href="#about" aria-label="About me">
       <span class="about-icon"></span>
@@ -145,29 +253,31 @@
     <div class="page__hero">
     <div class="detail__text">
       <h2 class="gold-text">GAME OF THE IMMORTALS</h2>
-      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+      <p>Game of the Immortals is a <b>2D/3D arena-style platforming mobile fighting game</b> 
+        and cultivation-based action RPG developed by <b>Pixelated Games Inc.</b>, featuring casual and competitive 1v1 or 3v3 battles
+        It is available on Play store and Apple store.</p>
       <button type="button" class="readmore">READ MORE </button>
     </div>
     <div class="rail" tabindex="0" aria-label="Project photos">
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/Artboard 1 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/HEROES 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/olfu vs neu seniors 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/scc vs neu juniors 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/enderun vs pcu 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/enderun vs scc 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(2460 / 1080); --rail-w: 48vw; --rail-h: 60vh"><img src="assets/Game of the Immortals/Not Poster size/Cover Poster.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1080)"><img src="assets/Game of the Immortals/Not Poster size/CAT DAY 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(2460 / 1080); --rail-w: 48vw; --rail-h: 60vh"><img src="assets/Game of the Immortals/Not Poster size/FB COVER 1.png" alt="goti1"></div>
-      <div class="photo photo--main" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/CONTINUE PLAYING.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1067 / 859); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Game of the Immortals/Not Poster size/MORE ITEMS.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/NOSTALGIC POSTER 2.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/free to play.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(2400 / 1800); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Game of the Immortals/Not Poster size/backdrop goti x naascu 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/GOTI IS BACK 1.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/UPDATE.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/POTION ACTIVATION.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/SPECIAL POTION.png" alt="goti1"></div>
-      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/GAMEDAY PGI 1.png" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/Artboard 1 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/HEROES 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/olfu vs neu seniors 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/scc vs neu juniors 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/enderun vs pcu 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/enderun vs scc 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(2460 / 1080); --rail-w: 48vw; --rail-h: 60vh"><img src="assets/Game of the Immortals/Not Poster size/Cover Poster.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1080)"><img src="assets/Game of the Immortals/Not Poster size/CAT DAY 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(2460 / 1080); --rail-w: 48vw; --rail-h: 60vh"><img src="assets/Game of the Immortals/Not Poster size/FB COVER 1.webp" alt="goti1"></div>
+      <div class="photo photo--main" style="--r: calc(1080 / 1350); --rail-w: 60vw; --rail-h: 80vh"><img src="assets/Game of the Immortals/CONTINUE PLAYING.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1067 / 859); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Game of the Immortals/Not Poster size/MORE ITEMS.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/NOSTALGIC POSTER 2.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/free to play.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(2400 / 1800); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Game of the Immortals/Not Poster size/backdrop goti x naascu 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/GOTI IS BACK 1.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/UPDATE.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/POTION ACTIVATION.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/SPECIAL POTION.webp" alt="goti1"></div>
+      <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Game of the Immortals/GAMEDAY PGI 1.webp" alt="goti1"></div>
     </div>
     </div>
 
@@ -175,10 +285,17 @@
       <h2 class="info__title gold-text">GAME OF THE IMMORTALS</h2>
       <div class="info__grid">
         <article class="info">
-        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        <p style="margin-bottom: 30px;">I was a graphic designer for <b>Pixelated Games Inc.</b> for a year and a half starting in June of 2024 and ended in December of 2025.
+          My task was to create social media posters for Game of the Immortals. I made filler posters such as informative graphics about the in-game functions and assets.
+          The illustrations were not my creations, I was provided assets and my job was to design the layout for the posters and graphics.
         </p>
         
-        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        <p style="margin-bottom: 30px;">In 2025, the <b>National Athletic Association of Schools, Colleges and Universities (NAASCU)</b> partnered with GOTI as a sponsor and I was tasked
+          to create posters for live announcements and scores.
+        </p>
+
+        <p style="margin-bottom: 30px;"> I learned so much about design principles during this time especially from my colleagues who were much more experienced than I was.
+          Through this job, I was able to enhance my skills in using <b>Adobe Photoshop </b>. During this time is when I established my preference for dark,  grungy, and textured backgrounds.
         </p>
 
         </article>
@@ -193,34 +310,39 @@
     <div class="page__hero">
     <div class="detail__text">
       <h2>Monster Girl</h2>
-      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+      <p>My final project for Background design. A Vengeful spirit in the middle of busy filipino jeepney scene. It is meant to evoke irony and 
+        comedy because of the contrast of an otherworldly creature in a daily life event of riding a jeepney.
+      </p>
       <button type="button" class="readmore">READ MORE </button>
     </div>
     <div class="rail" tabindex="0" aria-label="Project photos">
-      <div class="photo" style="--r: calc(800 / 800); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/1.png" alt="monster"></div>
-      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/2.png" alt="monster"></div>
-      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/3.png" alt="monster"></div>
-      <div class="photo photo--main" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/4.png" alt="monster"></div>
-      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/5.png" alt="monster"></div>
-      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/6.png" alt="monster"></div>
-      <div class="photo" style="--r: calc(1150 / 924); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/background design 1.png" alt="monster"></div>
+      <div class="photo" style="--r: calc(800 / 800); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/1.webp" alt="monster"></div>
+      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/2.webp" alt="monster"></div>
+      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/3.webp" alt="monster"></div>
+      <div class="photo photo--main" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/6.webp" alt="monster"></div>
+      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/5.webp" alt="monster"></div>
+      <div class="photo" style="--r: calc(2524 / 1419); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/4.webp" alt="monster"></div>
+      <div class="photo" style="--r: calc(1150 / 924); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Monster Girl/background design 1.webp" alt="monster"></div>
     </div>
     </div>
     <div class="page__more" inert>
       <h2 class="info__title gold-text">Monster Girl</h2>
       <div class="info__grid">
         <article class="info">
-        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        <p style="margin-bottom: 30px;">
+          I made this illustration using Clip Studio Paint and adjusted the lighting and colors with Photoshop. My artsyle is mainly characterized by thin lineart, and blocky
+          unblended brushstrokes. I like to use blue and yellow hues in my work mainly with lighting and the use of God rays. I prefer a more dramatic lighting and shadows with a lot
+          of darker values in the whole illustration.
         </p>
         
-        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        <p>Using photoshop, I shifted the rgb color channels to create a slight chromatic abberation effect, shifted the values to have more contrast and experimented with blend modes
+          to make the lighting pop. 
         </p>
 
         </article>
       </div>
     </div>
   </section>
-
 
   <section class="page detail theme-batch22" id="batch22">
    <a class="about-btn" href="#about" aria-label="About me">
@@ -229,32 +351,35 @@
     <div class="page__hero">
         <div class="detail__text">
           <h2>BATCH 22: VANGUARD</h2>
-          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+          <p>The photo and video ID of LINK.exe's Batch 22 Officers of 2024-2025. The theme was <b>Avant-Garde</b>
+            ("advance guard" or "vanguard") refers to new, experimental, or unconventional ideas, works, and 
+            creators that push artistic or cultural boundaries. 
+
+          </p>
           <button type="button" class="readmore">READ MORE </button>
         </div>
-    <!-- Scrollable photo column. Add more <div class="photo"></div> as needed. -->
           <div class="rail" tabindex="0" aria-label="Project photos">
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Angelika.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Ceejay.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Chiko.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Clarisse.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Clayton.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Coleen.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Diosylle.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Francis.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 841)"><img src="assets/Batch 22_Vanguard/Batch 22_Avant_Garde.png" alt="batch221"></div>
-            <div class="photo photo--main" style="--r: calc(2231 / 3522)"><img src="assets/Batch 22_Vanguard/Branding.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Extension.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Programs.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Gian.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Gracer.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Juliana.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Moses.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Nathe.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Ralyn.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Reyvin.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Sean.png" alt="batch221"></div>
-            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Wendel.png" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Angelika.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Ceejay.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Chiko.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Clarisse.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Clayton.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Coleen.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Diosylle.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Francis.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 841)"><img src="assets/Batch 22_Vanguard/Batch 22_Avant_Garde.webp" alt="batch221"></div>
+            <div class="photo photo--main" style="--r: calc(2231 / 3522)"><img src="assets/Batch 22_Vanguard/Branding.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Extension.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Programs.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Gian.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Gracer.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Juliana.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Moses.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Nathe.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Ralyn.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Reyvin.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(561 / 841)"><img src="assets/Batch 22_Vanguard/Sean.webp" alt="batch221"></div>
+            <div class="photo" style="--r: calc(841 / 561); --rail-w: 45vw; --rail-h: 56vh"><img src="assets/Batch 22_Vanguard/Wendel.webp" alt="batch221"></div>
           </div>
     </div>
     
@@ -262,10 +387,68 @@
       <h2 class="info__title">BATCH 22: VANGUARD</h2>
       <div class="info__grid">
         <article class="info">
-        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        <p style="margin-bottom: 30px;">I contributed in making the Branding for this project, mainly in choosing the colors, typography and making the branding board based on the moodboard
+          of the creative head. I was the graphic and layout artist for the Programs and Extension group photos as well as their solo photo IDs, eight of the Executive board
+          members solo posters, and the page profile photo for the release.
         </p>
         
-        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        <p>These were created with Adobe photoshop, Adobe illustrator and Figma. Photo manipulation was heavily used to create the Avant-Garde, dreamcore or 
+          weirdcore visuals, the backgrounds were changed for the programs group photo and solo ID's because the original background of the seaside with trees was not the inteded vibe for the theme.\
+          The logo was made using Illustrator and adjusted in figma along with the branding board. </p>
+
+        <p>I had so much fun with photo manipulation with this project and I think my style of using experimental Typography really shines through.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page detail theme-adult" id="Adult">
+   <a class="about-btn" href="#about" aria-label="About me">
+      <span class="about-icon"></span>
+      </a>
+    <div class="page__hero">
+        <div class="detail__text">
+          <h2 style="font-size: 83px;">In a Blink of an Eye, I'm an Adult</h2>
+          <p>A stylized 3D scene made with blender, using Physically based rendering mixed with texture painting, aiming for a painterly, 
+            cartoonish low-poly style with blue and pale orange as the theme colors.</p>
+          <button type="button" class="readmore">READ MORE </button>
+        </div>
+          <div class="rail" tabindex="0" aria-label="Project photos">
+            <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/In a Blink of an Eye, I'm an Adult/5.webp" alt="adult"></div>
+            <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/In a Blink of an Eye, I'm an Adult/6.webp" alt="adult"></div>
+            <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/In a Blink of an Eye, I'm an Adult/2.webp" alt="adult"></div>
+            <div class="photo photo--main" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/In a Blink of an Eye, I'm an Adult/1.webp" alt="adult"></div>
+            <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/In a Blink of an Eye, I'm an Adult/3.webp" alt="adult"></div>
+            <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/In a Blink of an Eye, I'm an Adult/4.webp" alt="adult"></div>
+            <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/In a Blink of an Eye, I'm an Adult/7.webp" alt="adult"></div>
+          </div>
+    </div>
+    
+    <div class="page__more" inert>
+      <h2 class="info__title">In a Blink of an Eye, I'm an Adult</h2>
+      <div class="info__grid">
+        <article class="info">
+        <p style="margin-bottom: 30px;">I used Blender for modeling, shading, lighting, and grease pencil line art, Photoshop for custom normal maps with 
+          brushstrokes and messy colors, and Ucupaint for painting the tomatoes, patty, and bread details. The wood and fridge use a cartoony wood photo for 
+          displacement and normal maps, and the burger mixes a rocky terrain displacement, a procedural Voronoi texture and photo base color on the lettuce, 
+          and a solidified plane with adjusted transmission and roughness for the cheese. 
+          For lighting, I used cool blue tones on the left and background and warm tones on the right and table, placing lights close to highlight textures.
+        </p>
+        
+        <p style="margin-bottom: 30px;">
+          The color palette is generally the hues I go for in my illustrations and I tried to replicate it in a 3D medium. The storytelling of the scene is:
+          </p>
+
+        <p>
+          A person, on a table about to eat a delicious looking plate of burger and
+          fries and yet she seems to be sad and not looking forward to the meal. It represents me, and my
+          recent thoughts about adulthood. The burger on the table represents the things that I want to
+          have, my own home, financial stability, a career I would be proud of. These are the things that I
+          have constantly been striving for, and now that I am near the finish line about to reach my goal,
+          in the back of my mind I am scared that the life that I've always wanted, would be hard to adjust
+          to. Because me being able to eat burgers and fries for dinner means my mother won't be around
+          to insist that I eat the vegetables in my soup, my father won't be around to scold me for eating
+          junk food all day.
         </p>
 
         </article>
@@ -280,13 +463,13 @@
     <div class="page__hero">
         <div class="detail__text">
           <h2>Background Studies</h2>
-          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+          <p>Environment designs and studies for animation and concept art.</p>
           <button type="button" class="readmore">READ MORE </button>
         </div>
         <div class="rail" tabindex="0" aria-label="Project photos">
-          <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Background Design Aerial (1) 2.png" alt="bgst"></div>
-          <div class="photo photo--main" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Project (20261126104815) 2.png" alt="bgst"></div>
-          <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Background Design Aerial (1) 2.png" alt="bgst"></div>
+          <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Project (20261127021411) 2.webp" alt="bgst"></div>
+          <div class="photo photo--main" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Project (20261126104815) 2.webp" alt="bgst"></div>
+          <div class="photo" style="--r: calc(4020 / 2261); --rail-w: 40vw; --rail-h: 60vh"><img src="assets/Background Studies/Background Design Aerial (1) 2.webp" alt="bgst"></div>
         </div>
     </div>
     
@@ -294,10 +477,8 @@
       <h2 class="info__title">Background Studies</h2>
       <div class="info__grid">
         <article class="info">
-        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
-        </p>
-        
-        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        <p style="margin-bottom: 30px;">I used Infinite Painter to create these. The first illustration is a study of our front yard view from the 
+          living room. The illustration of the alley and the aerial view of a city skyline are original creations.
         </p>
 
         </article>
@@ -312,20 +493,23 @@
     <div class="page__hero">
       <div class="detail__text">
         <h2 class="gradient-text">PROJECT TEKNO</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+        <p>Tekno: “Buksan ang Kinabukasan sa Teknolohiya” is a flagship extension project 
+          of the College of Information and Communications Technology at West Visayas State University, led by LINK.exe. 
+          This initiative is dedicated to empowering youth in marginalized communities through digital literacy training. 
+          </p> 
         <button type="button" class="readmore">READ MORE </button>
       </div>
       <div class="rail" tabindex="0" aria-label="Project photos">
-        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/5.png" alt="tekno"></div>
-        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/4.png" alt="tekno"></div>
-        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/3.png" alt="tekno"></div>
-        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/2.png" alt="tekno"></div>
-        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/1.png" alt="tekno"></div>
-        <div class="photo photo--main" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/main.png" alt="tekno"></div>
-        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/6.png" alt="tekno"></div>
-        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/7.png" alt="tekno"></div>
-        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/8.png" alt="tekno"></div>
-        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/9.png" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/5.webp" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/4.webp" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/3.webp" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/2.webp" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/1.webp" alt="tekno"></div>
+        <div class="photo photo--main" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/main.webp" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/6.webp" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/7.webp" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/8.webp" alt="tekno"></div>
+        <div class="photo" style="--r: calc(1264 / 711); --rail-w: 42vw; --rail-h: 52vh"><img src="assets/Tekno/9.webp" alt="tekno"></div>
       </div>
     </div>
 
@@ -333,10 +517,11 @@
       <h2 class="info__title gradient-text">PROJECT TEKNO</h2>
       <div class="info__grid">
         <article class="info">
-        <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
-        </p>
+        <p style="margin-bottom: 30px;">The branding for Project Tekno: Buksan ang Kinabukasan sa Teknolohiya was my first major project for LINK.exe. 
+          I was the sole brand designer, creative head and graphic artist, using photoshop to create the assets and posters.</p>
         
-        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil. Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihilLorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil
+        <p>The color palette is a saturated and vibrant mix of robin egg blue, folly pink and bright yellow, mainly used in gradients and high contrast pop of color. The fonts used in typography
+          is Orbitron. The elements are mainly based on the "doorway" theme and the concept of "opening the future".
         </p>
 
         </article>
@@ -344,35 +529,39 @@
     </div>
   </section>
 
-  <!-- ABOUT PAGE (my own layout, no wireframe was provided) -->
+  <!-- about me -->
   <section class="page detail about" id="about" data-back="home">
   <div class="about__scroll">
 
     <div class="about__screen" id="aboutIntro">
       <div class="detail__text">
         <h2>About me</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis cum duis dolor 
-          et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui rerum id at at et vero eos enim optio 
-          est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
+        <p>Graphic designer with 3+ years of experience building brand identities, campaign visuals, marketing assets and illustrations for a game studio, student-led organizations and teams. 
+          Skilled at translating a brand's voice into consistent visual systems across social media, merchandise, 
+          and promotional materials. Comfortable working across the full creative pipeline, from concept and illustration to final production, 
+          and collaborating directly with marketing and educational stakeholders to hit campaign goals.
+</p>
       
         <button type="button" class="about__hint about__down" data-scroll="aboutMV" aria-label="Scroll down to Mission and Vision">
           <svg viewBox="0 0 60 22" aria-hidden="true"><polyline points="3,3 30,19 57,3"/></svg>
         </button>
       </div>
       <div class="photo photo--main about__photo" tabindex="0">
-        <img class="about__real" src="assets/WD.jpg" alt="Photo of Wendi Deocares">
-        <img class="about__cover" src="assets/WDbrandmark.png" alt="Illustrated portrait of Wendi Deocares">
+        <img class="about__real" src="assets/WD.webp" alt="Photo of Wendi Deocares">
+        <img class="about__cover" src="assets/WDbrandmark.webp" alt="Illustrated portrait of Wendi Deocares">
       </div>
     </div>
 
     <div class="about__screen about__mv" id="aboutMV">
       <article class="about__block">
-        <h2>MISSION</h2>
-        <p>Write your mission here.</p>
+        <h2>Purpose</h2>
+        <p> <i><b>Wendi</b></i> idea hits, magic happens. I'm a design companion who turns your brand's mission into visuals with meaning, through relaxed, 
+          open collaboration where ideas flow freely.
+</p>
       </article>
       <article class="about__block">
-        <h2>VISION</h2>
-        <p>Write your vision here.</p>
+        <h2>Goal</h2>
+        <p>To turn experiences into visuals that tell honest, relatable stories that connect people on a human level.</p>
       </article>
     </div>
 
@@ -421,21 +610,23 @@
 </div>
 </section>
 
-   <!-- more works -->
-  <section class="page detail theme-mint" id="one">
+   <!-- more -->
+  <section class="page detail theme-blue" id="one">
+    <a class="about-btn" href="#about" aria-label="About me">
+        <span class="about-icon"></span>
+        </a>
     <div class="detail__text">
       <h2>Drawing</h2>
       <p>Lorem ipsum dolor sit amet consectetur adipiscing elit atque et voluptatum aliqua omnis 
         cum duis dolor et dolore excepturi dolores mollit quas qui sunt sint sed eos optio minim qui 
         rerum id at at et vero eos enim optio est repellendus tempore aliquip qui iusto repellendus et non est nihil</p>
     </div>
-    <div class="photo photo--main about__photo" tabindex="0">
-      <img class="about__real" src="assets/Background Studies/Project (20261126104815) 2.png" alt="other1">
+    <div class="rail" tabindex="0" aria-label="Project photos">
+      <div class="photo photo--main" style="--r: calc(1080 / 1350)"><img src="assets/Tekno/5.webp" alt="other1"></div>
     </div>
   </section>
 
-  <!-- The JavaScript file. It goes LAST so all the elements above already exist when it runs. -->
-   <a class="back back--global" id="globalBack" href="#featured">BACK</a>
+   <a class="back back--global" id="globalBack" href="#projects">BACK</a>
   <script src="script.js"></script>
 </body>
 </html>
