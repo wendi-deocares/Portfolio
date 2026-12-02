@@ -448,9 +448,10 @@ let userMoved = false;
   window.addEventListener(ev, () => { userMoved = true; }, { passive: true, capture: true })
 );
 
-let startIndex = Math.floor(slides.length / 2);
+
+let startIndex = 2;
 try {
-  const saved = parseInt(localStorage.getItem(SLIDE_KEY), 10);
+  const saved = parseInt(sessionStorage.getItem(SLIDE_KEY), 10);
   if (slides[saved]) startIndex = saved;
 } catch (err) {}
 
@@ -477,7 +478,7 @@ let saveTimer;
 function saveSlide() {
   const i = activeIndex();
   if (userMoved && i >= 0) {
-    try { localStorage.setItem(SLIDE_KEY, i); } catch (err) {}
+    try { sessionStorage.setItem(SLIDE_KEY, i); } catch (err) {}
   }
 }
 track.addEventListener('scroll', () => {
@@ -490,10 +491,10 @@ const startId = location.hash.slice(1);
 if (startId && startId !== 'home') {
   const target = document.getElementById(startId);
   if (pages.some(p => p.id === startId)) {
-    projects.scrollIntoView({ behavior: 'instant' });   // Featured sits behind a project page
+    projects.scrollIntoView({ behavior: 'instant' });
     show(startId);
   } else if (target && target.classList.contains('panel')) {
-    target.scrollIntoView({ behavior: 'instant' });     // Featured or More
+    target.scrollIntoView({ behavior: 'instant' });
   }
 }
 
@@ -501,10 +502,10 @@ const aboutPhoto = document.querySelector('.about__photo');
 if (aboutPhoto) {
   const hasMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   aboutPhoto.addEventListener('click', () => {
-    if (!hasMouse()) aboutPhoto.classList.toggle('is-revealed');      // tap to open, tap again to close
+    if (!hasMouse()) aboutPhoto.classList.toggle('is-revealed');
   });
   document.addEventListener('click', (e) => {
-    if (!hasMouse() && !aboutPhoto.contains(e.target)) aboutPhoto.classList.remove('is-revealed');   // tap anywhere else to close
+    if (!hasMouse() && !aboutPhoto.contains(e.target)) aboutPhoto.classList.remove('is-revealed');
   });
 }
 
